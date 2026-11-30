@@ -5,6 +5,7 @@
 - Player com playlist filtrável, acervo em `js/data.js`, vídeos novos via `api/videos.json`.
 - Clique em vídeo da Cicloviagem toca no player principal e rola até ele.
 - Player mostra local (`placeOf()` + `PLACES` em `js/data.js`), data, resumo da descrição (`summarize()`) e botões Inscrever-se / Compartilhar + bloco de destaque `.player-like` com botão "Curtir no YouTube" (amarelo, pulsando) e texto de incentivo; clique na playlist rola até o player (`scrollToPlayer()`).
+- Cicloviagem em abas: uma rota visível por vez; setas ← → navegam; `showRota()` em `js/app.js`.
 
 **Not started / backlog**
 
