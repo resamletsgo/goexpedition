@@ -1,6 +1,6 @@
 # Active context
 
-**Current focus**: CTAs de venda por seção (mailto com assunto), botão de like em destaque (abre o vídeo no YouTube) e rolagem ao clicar na playlist.
+**Current focus**: Cicloviagem simplificada em abas por rota (`.rota-tabs` + painéis `.anjos[role=tabpanel]`, link direto `#cicloviagem/<rota>`).
 
 **In progress**:
 

@@ -207,6 +207,38 @@ document.addEventListener('click', (e) => {
   scrollToPlayer()
 })
 
+/* ---------------- Cicloviagem: abas de rotas ---------------- */
+const rotaTabs = $$('.rota-tabs [role="tab"]')
+const showRota = (tab, { focus = false, updateHash = false } = {}) => {
+  rotaTabs.forEach((t) => {
+    const on = t === tab
+    t.setAttribute('aria-selected', String(on))
+    t.tabIndex = on ? 0 : -1
+    $('#' + t.getAttribute('aria-controls')).hidden = !on
+  })
+  if (focus) tab.focus()
+  tab.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+  if (updateHash) history.replaceState(null, '', '#cicloviagem/' + tab.id.replace('tab-', ''))
+}
+rotaTabs.forEach((tab, i) => {
+  tab.addEventListener('click', () => showRota(tab, { updateHash: true }))
+  tab.addEventListener('keydown', (e) => {
+    const k = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: rotaTabs.length - 1 }[e.key]
+    if (k === undefined) return
+    e.preventDefault()
+    showRota(rotaTabs[(k + rotaTabs.length) % rotaTabs.length], { focus: true, updateHash: true })
+  })
+})
+const rotaFromHash = () => {
+  const m = location.hash.match(/^#cicloviagem\/([\w-]+)/)
+  const tab = m && $('#tab-' + m[1])
+  if (!tab) return
+  showRota(tab)
+  $('#cicloviagem').scrollIntoView()
+}
+rotaFromHash()
+window.addEventListener('hashchange', rotaFromHash)
+
 const cleanTitle = (t) =>
   t
     .replace(/#[\p{L}\p{N}_]+/gu, '')

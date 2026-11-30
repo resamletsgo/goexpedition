@@ -468,6 +468,30 @@ em { font-family: var(--f-serif); font-style: italic; font-weight: 400; letter-s
 }
 @media (max-width: 640px) { .cg-bento > * { grid-column: 1 / -1 !important; } }
 
+/* Abas de rotas (Cicloviagem) */
+.ciclo-rotas { margin-top: 1rem; }
+.rota-tabs {
+  display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: .8rem;
+}
+.rota-tabs button {
+  border: 1.5px solid var(--ink); border-radius: 999px; background: transparent; color: var(--ink);
+  padding: .5rem 1rem; font-weight: 700; font-size: .95rem; cursor: pointer; white-space: nowrap;
+  display: inline-flex; align-items: baseline; gap: .45rem; transition: background-color .2s, color .2s;
+}
+.rota-tabs button small { font-size: .72rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; opacity: .65; }
+.rota-tabs button:hover { background: rgba(29, 33, 28, .08); }
+.rota-tabs button[aria-selected="true"] { background: var(--ink); color: var(--sun); }
+.rota-tabs button[aria-selected="true"] small { opacity: .85; }
+.ciclo-rotas .anjos { margin-top: 0; animation: rota-in .45s var(--ease); }
+.anjos[hidden] { display: none; }
+@keyframes rota-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .ciclo-rotas .anjos { animation: none; } }
+@media (max-width: 700px) {
+  .rota-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -16px; padding: 0 16px 2px; scroll-snap-type: x proximity; }
+  .rota-tabs::-webkit-scrollbar { display: none; }
+  .rota-tabs button { scroll-snap-align: start; }
+}
+
 .anjos {
   margin-top: 1rem; background: var(--ink); color: var(--paper); border-radius: var(--radius);
   padding: clamp(1.5rem, 3vw, 2.5rem); display: grid; grid-template-columns: 5fr 7fr; gap: 2rem; align-items: center;
