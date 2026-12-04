@@ -34,6 +34,65 @@ $$('a', nav).forEach((a) =>
   }),
 )
 
+/* ---------------- Âncoras (#secao) ----------------
+   Fotos com carregamento atrasado e os posts do Instagram mudam de altura durante a rolagem e
+   empurram a seção de destino para baixo. Por isso a posição é recalculada a cada quadro por
+   ~2,5s e a rolagem é corrigida se o destino mudar; qualquer gesto do usuário cancela a correção. */
+const headerHeight = () => header.offsetHeight || 80
+const setHeaderVar = () => document.documentElement.style.setProperty('--header-h', headerHeight() + 'px')
+setHeaderVar()
+window.addEventListener('resize', setHeaderVar)
+
+let anchorFix = null
+const userScrollEvents = ['wheel', 'touchstart', 'keydown', 'mousedown']
+function cancelAnchorFix() {
+  if (!anchorFix) return
+  cancelAnimationFrame(anchorFix.raf)
+  userScrollEvents.forEach((ev) => window.removeEventListener(ev, cancelAnchorFix))
+  anchorFix = null
+}
+
+function scrollToSection(el) {
+  cancelAnchorFix()
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
+  const want = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight
+    if (el === header) return 0 // #topo: o cabeçalho é fixo
+    return Math.min(max, Math.max(0, el.getBoundingClientRect().top + window.scrollY - headerHeight()))
+  }
+  let last = want()
+  window.scrollTo({ top: last, behavior: reduce ? 'instant' : 'smooth' })
+  const started = performance.now()
+  const tick = () => {
+    const elapsed = performance.now() - started
+    const target = want()
+    if (Math.abs(target - last) > 2) {
+      last = target
+      window.scrollTo({ top: target, behavior: reduce || elapsed > 900 ? 'instant' : 'smooth' })
+    } else if (elapsed > 1200 && Math.abs(window.scrollY - target) > 2) {
+      window.scrollTo({ top: target, behavior: 'instant' })
+    }
+    if (elapsed < 2500) anchorFix.raf = requestAnimationFrame(tick)
+    else cancelAnchorFix()
+  }
+  anchorFix = { raf: requestAnimationFrame(tick) }
+  userScrollEvents.forEach((ev) => window.addEventListener(ev, cancelAnchorFix, { passive: true }))
+}
+
+// Fase de bolha: handlers específicos (filtros, player) que chamam preventDefault têm prioridade
+document.addEventListener('click', (e) => {
+  if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+  const a = e.target.closest('a[href^="#"]')
+  if (!a || a.classList.contains('skip')) return
+  const id = a.getAttribute('href').slice(1)
+  if (!id || id.includes('/')) return
+  const el = document.getElementById(id)
+  if (!el) return
+  e.preventDefault()
+  if (location.hash !== '#' + id) history.pushState(null, '', '#' + id)
+  scrollToSection(el)
+})
+
 /* ---------------- Reveal on scroll ---------------- */
 const io = new IntersectionObserver(
   (entries) =>
@@ -198,7 +257,7 @@ playlist.addEventListener('click', (e) => {
 $$('.xp-card[data-filter]').forEach((card) =>
   card.addEventListener('click', () => {
     setFilter(card.dataset.filter)
-    $('#midia').scrollIntoView({ behavior: 'smooth' })
+    scrollToSection($('#midia'))
   }),
 )
 

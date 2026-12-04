@@ -8,6 +8,7 @@
 - Cicloviagem em abas: uma rota visível por vez; setas ← → navegam; `showRota()` em `js/app.js`.
 - Grupo do WhatsApp "Let's Go Expedition": botão flutuante `.wa-fab` (aparece após rolar 500px, `onScroll` em `js/app.js`) + card `.socials-wa` no Contato (só contorno verde).
 - Contato: e-mail como botão de linha inteira (`.contato-mail`); linktr.ee removido. Seção `#apoie` (Apoia.se + membros do YouTube) no fim da página.
+- Links do menu (#secao) usam `scrollToSection()` em `js/app.js`, que corrige a rolagem por ~2,5s se o layout mudar (fotos lazy/Instagram). `--header-h` define o `scroll-padding-top`. Toda `<img loading="lazy">` deve ter `width`/`height`.
 
 **Not started / backlog**
 
