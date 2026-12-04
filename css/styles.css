@@ -653,7 +653,7 @@ em { font-family: var(--f-serif); font-style: italic; font-weight: 400; letter-s
   transition: color .2s;
 }
 .contato-mail:hover { color: var(--sun); }
-.socials { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: .8rem; }
+.socials { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; }
 .socials a {
   display: grid; gap: .2rem; text-decoration: none; padding: 1rem 1.1rem; border-radius: 10px;
   background: rgba(29, 33, 28, .14); border: 1.5px solid rgba(239, 231, 214, .25); transition: background-color .25s, transform .25s var(--ease);
@@ -661,6 +661,9 @@ em { font-family: var(--f-serif); font-style: italic; font-weight: 400; letter-s
 .socials a:hover { background: var(--ink); transform: translateY(-3px); }
 .socials span { font-size: .75rem; text-transform: uppercase; letter-spacing: .12em; opacity: .75; }
 .socials b { font-weight: 700; word-break: break-word; }
+.socials small { font-size: .8rem; opacity: .85; }
+.socials .socials-wa { background: #25d366; border-color: #25d366; color: var(--ink); }
+.socials .socials-wa:hover { background: #1ebe5b; }
 @media (max-width: 1000px) { .socials { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 480px) { .socials { grid-template-columns: 1fr; } }
 
@@ -669,3 +672,18 @@ em { font-family: var(--f-serif); font-style: italic; font-weight: 400; letter-s
   background: var(--ink); color: rgba(239, 231, 214, .7); font-size: .85rem;
 }
 .site-footer a { text-decoration: none; font-weight: 600; color: var(--paper); }
+
+/* ---------------- WhatsApp: botão flutuante ---------------- */
+.wa-fab {
+  position: fixed; right: 20px; bottom: 20px; z-index: 40;
+  display: flex; align-items: center; gap: .6rem; height: 58px; padding: 0 16px; border-radius: 999px;
+  background: #25d366; color: #fff; text-decoration: none; box-shadow: 0 8px 24px rgba(0, 0, 0, .28);
+  opacity: 0; transform: translateY(16px) scale(.9); pointer-events: none;
+  transition: opacity .3s, transform .3s var(--ease), background-color .2s;
+}
+.wa-fab.is-visible { opacity: 1; transform: none; pointer-events: auto; }
+.wa-fab:hover { background: #1ebe5b; }
+.wa-fab svg { width: 26px; height: 26px; flex: none; }
+.wa-fab-label { max-width: 0; overflow: hidden; white-space: nowrap; font-weight: 600; font-size: .9rem; transition: max-width .35s var(--ease); }
+.wa-fab:hover .wa-fab-label, .wa-fab:focus-visible .wa-fab-label { max-width: 320px; }
+@media (max-width: 560px) { .wa-fab { right: 16px; bottom: 16px; height: 54px; padding: 0 14px; } }

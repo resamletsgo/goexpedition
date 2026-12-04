@@ -11,7 +11,11 @@ const escapeHtml = (s) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&l
 
 /* ---------------- Header / nav ---------------- */
 const header = $('.site-header')
-const onScroll = () => header.classList.toggle('is-solid', window.scrollY > 40)
+const waFab = $('#waFab')
+const onScroll = () => {
+  header.classList.toggle('is-solid', window.scrollY > 40)
+  waFab?.classList.toggle('is-visible', window.scrollY > 500)
+}
 onScroll()
 window.addEventListener('scroll', onScroll, { passive: true })
 
