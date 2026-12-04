@@ -656,7 +656,9 @@ em { font-family: var(--f-serif); font-style: italic; font-weight: 400; letter-s
 .contato-mail svg { width: 1.4em; height: 1.4em; flex: none; color: var(--sun); }
 .contato-mail:hover { background: var(--sun); color: var(--ink); transform: translateY(-3px); }
 .contato-mail:hover svg { color: var(--ink); }
-.socials { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: .8rem; }
+.socials { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: .8rem; }
+.socials li { grid-column: span 2; display: grid; }
+.socials li:nth-child(4) { grid-column: 2 / span 2; }
 .socials a {
   display: grid; gap: .2rem; text-decoration: none; padding: 1rem 1.1rem; border-radius: 10px;
   background: rgba(29, 33, 28, .14); border: 1.5px solid rgba(239, 231, 214, .25); transition: background-color .25s, transform .25s var(--ease);
@@ -665,7 +667,12 @@ em { font-family: var(--f-serif); font-style: italic; font-weight: 400; letter-s
 .socials span { font-size: .75rem; text-transform: uppercase; letter-spacing: .12em; opacity: .75; }
 .socials b { font-weight: 700; word-break: break-word; }
 .socials .socials-wa { border-color: #25d366; }
-@media (max-width: 1000px) { .socials { grid-template-columns: repeat(2, 1fr); } }
+.socials .socials-wa:hover { background: #25d366; color: var(--ink); }
+@media (max-width: 1000px) {
+  .socials { grid-template-columns: repeat(2, 1fr); }
+  .socials li, .socials li:nth-child(4) { grid-column: auto; }
+  .socials li:first-child { grid-column: 1 / -1; }
+}
 @media (max-width: 480px) { .socials { grid-template-columns: 1fr; } }
 
 /* ---------- Apoie ---------- */
