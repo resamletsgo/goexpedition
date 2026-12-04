@@ -661,9 +661,7 @@ em { font-family: var(--f-serif); font-style: italic; font-weight: 400; letter-s
 .socials a:hover { background: var(--ink); transform: translateY(-3px); }
 .socials span { font-size: .75rem; text-transform: uppercase; letter-spacing: .12em; opacity: .75; }
 .socials b { font-weight: 700; word-break: break-word; }
-.socials small { font-size: .8rem; opacity: .85; }
-.socials .socials-wa { background: #25d366; border-color: #25d366; color: var(--ink); }
-.socials .socials-wa:hover { background: #1ebe5b; }
+.socials .socials-wa { border-color: #25d366; }
 @media (max-width: 1000px) { .socials { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 480px) { .socials { grid-template-columns: 1fr; } }
 
