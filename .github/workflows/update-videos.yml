@@ -2,7 +2,7 @@ name: Atualizar vídeos do YouTube
 
 on:
   schedule:
-    - cron: '17 */3 * * *' # a cada 3 horas
+    - cron: '17 10 * * *' # 1x por dia, 07:17 (Brasília)
   workflow_dispatch:
 
 permissions:

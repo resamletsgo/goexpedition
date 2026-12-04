@@ -13,7 +13,7 @@
 
 **Known issues**
 
-- Atraso de até ~3h entre publicar no YouTube e aparecer no site.
+- Atraso de até ~24h entre publicar no YouTube e aparecer no site (Action diária; rodar manualmente via workflow_dispatch se precisar antes).
 - Abrindo `index.html` direto (file://) o fetch falha e o site usa o acervo fixo.
 - Local é heurístico (rota "sai de X, com destino a Y" ou lista `PLACES`); vídeos antigos sem descrição no feed só mostram local/resumo se tiverem `place`/`summary` manual. Like não é possível no embed — botão abre o vídeo no YouTube.
 
