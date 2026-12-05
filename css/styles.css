@@ -247,12 +247,14 @@ em { font-family: var(--f-serif); font-style: italic; font-weight: 400; letter-s
   display: grid; gap: 1.1rem;
   grid-template-columns: repeat(6, 1fr);
   grid-template-areas:
-    'a a b b f f'
-    'a a b b f f'
-    'c c d d e e';
+    'a a a b b b'
+    'a a a b b b'
+    'c c d d e e'
+    'f f g g h h';
   grid-auto-rows: minmax(230px, auto);
 }
-.xp-card--a { grid-area: a; } .xp-card--b { grid-area: b; } .xp-card--c { grid-area: c; } .xp-card--d { grid-area: d; } .xp-card--e { grid-area: e; } .xp-card--f { grid-area: f; }
+.xp-card--a { grid-area: a; } .xp-card--b { grid-area: b; } .xp-card--c { grid-area: c; } .xp-card--d { grid-area: d; }
+.xp-card--e { grid-area: e; } .xp-card--f { grid-area: f; } .xp-card--g { grid-area: g; } .xp-card--h { grid-area: h; }
 .xp-card {
   position: relative; overflow: hidden; border-radius: var(--radius); border: 0; padding: 0; text-align: left;
   background: var(--ink); color: var(--paper); text-decoration: none; min-height: 260px;
@@ -275,9 +277,9 @@ em { font-family: var(--f-serif); font-style: italic; font-weight: 400; letter-s
 }
 .xp-card:hover::before, .xp-card:focus-visible::before { transform: scale(1) rotate(0); }
 @media (max-width: 860px) {
-  .xp-grid { grid-template-columns: 1fr 1fr; grid-template-areas: 'a a' 'b f' 'c d' 'e e'; }
+  .xp-grid { grid-template-columns: 1fr 1fr; grid-template-areas: 'a a' 'b c' 'd e' 'f g' 'h h'; }
 }
-@media (max-width: 560px) { .xp-grid { grid-template-columns: 1fr; grid-template-areas: 'a' 'b' 'f' 'c' 'd' 'e'; } }
+@media (max-width: 560px) { .xp-grid { grid-template-columns: 1fr; grid-template-areas: 'a' 'b' 'c' 'd' 'e' 'f' 'g' 'h'; } }
 
 /* Chamada da Cicloviagem */
 .ciclo-cta, .cta-band {
@@ -639,6 +641,58 @@ em { font-family: var(--f-serif); font-style: italic; font-weight: 400; letter-s
   .manual-panel { grid-template-columns: 1fr; }
   .manual-panel > img { min-height: 0; aspect-ratio: 16/9; }
   .defs div { grid-template-columns: 1fr; gap: .2rem; }
+}
+
+/* ---------- Viagens & Passeios ---------- */
+.viagens { background: var(--paper-2); }
+.viagens-bloco + .viagens-bloco { margin-top: clamp(2.5rem, 5vw, 3.5rem); }
+.viagens-titulo {
+  font-family: var(--f-display); font-weight: 800; text-transform: uppercase; font-size: clamp(1.5rem, 3vw, 2.1rem);
+  line-height: 1; margin-bottom: 1.2rem;
+}
+.viagens-nota { color: var(--muted); margin: 0; }
+.viagens-vazio {
+  display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: center; gap: 1.5rem;
+  background: var(--paper); border-radius: var(--radius); overflow: hidden;
+}
+.viagens-vazio > img { width: 100%; height: 100%; min-height: 240px; max-height: 340px; object-fit: cover; }
+.viagens-vazio > div { padding: 1.5rem 1.5rem 1.5rem 0; display: grid; gap: 1.2rem; justify-items: start; }
+.viagens-vazio p { margin: 0; font-size: 1.05rem; line-height: 1.5; }
+.viagens-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.1rem; }
+.viagem-card { background: var(--paper); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
+.viagem-card > img { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+.viagem-body { padding: 1.2rem 1.3rem 1.4rem; display: grid; gap: .6rem; justify-items: start; }
+.viagem-data { margin: 0; color: var(--terra); font-weight: 700; font-size: .9rem; text-transform: uppercase; letter-spacing: .06em; }
+.viagem-body h4 { font-family: var(--f-display); font-weight: 800; text-transform: uppercase; font-size: 1.5rem; line-height: 1; margin: 0; }
+.viagem-info { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+.viagem-info li { font-size: .85rem; padding: .2rem .6rem; border: 1.5px solid var(--ink); border-radius: 999px; }
+/* Já realizadas: lista compacta */
+.viagens-bloco > .viagens-nota { margin-bottom: 1.1rem; }
+.feitas { list-style: none; margin: 0; padding: 0; columns: 2 380px; column-gap: 2.5rem; }
+.feitas li {
+  break-inside: avoid; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem .8rem;
+  padding: .6rem 0; border-bottom: 1px solid var(--line);
+}
+.feitas-nome { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; font-weight: 600; }
+.feitas-uf {
+  font-family: var(--f-display); font-weight: 800; font-size: .78rem; letter-spacing: .06em;
+  background: var(--ink); color: var(--paper); padding: .1rem .4rem; border-radius: 4px;
+}
+.feitas-tag { font-style: normal; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--terra); }
+.feitas-vids { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem; }
+.feitas-grupo { font-size: .75rem; font-weight: 700; text-transform: uppercase; color: var(--muted); margin: 0 .1rem 0 .3rem; }
+.feitas-grupo:first-child { margin-left: 0; }
+.feitas-vids button {
+  width: 30px; height: 30px; border-radius: 50%; border: 0; cursor: pointer; font-size: .78rem; font-weight: 700;
+  background: var(--paper); color: var(--ink); transition: background-color .2s, color .2s;
+}
+/* Extras (Planejamento / Resumo) em amarelo para diferenciar dos dias */
+.feitas-vids button[title="Resumo"], .feitas-vids button[title="Planejamento"] { background: var(--sun); }
+.feitas-vids button:hover { background: var(--terra); color: var(--paper); }
+@media (max-width: 700px) {
+  .viagens-vazio { grid-template-columns: 1fr; }
+  .viagens-vazio > img { max-height: 220px; min-height: 0; aspect-ratio: 16/9; }
+  .viagens-vazio > div { padding: 0 1.3rem 1.4rem; }
 }
 
 /* ---------- Contato ---------- */

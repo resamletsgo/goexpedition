@@ -265,7 +265,7 @@ $$('.xp-card[data-filter]').forEach((card) =>
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-play]')
   if (!b) return
-  const v = videos.find((x) => x.id === b.dataset.play) || { id: b.dataset.play, title: b.textContent.trim(), tags: [] }
+  const v = videos.find((x) => x.id === b.dataset.play) || { id: b.dataset.play, title: b.dataset.title || b.textContent.trim(), tags: [] }
   selectVideo(v, { autoplay: true })
   scrollToPlayer()
 })
@@ -297,7 +297,7 @@ const rotaFromHash = () => {
   const tab = m && $('#tab-' + m[1])
   if (!tab) return
   showRota(tab)
-  $('#cicloviagem').scrollIntoView()
+  scrollToSection($('#cicloviagem'))
 }
 rotaFromHash()
 window.addEventListener('hashchange', rotaFromHash)

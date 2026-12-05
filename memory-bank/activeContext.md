@@ -1,10 +1,13 @@
 # Active context
 
-**Current focus**: Cicloviagem simplificada em abas por rota (`.rota-tabs` + painéis `.anjos[role=tabpanel]`, link direto `#cicloviagem/<rota>`).
+**Current focus**: Reordenação de Experiências/menu/seções + nova seção `#viagens` (Viagens & Passeios).
 
 **In progress**:
 
 - [ ] Merge de `cursor/cicloviagem-e48a` no `main` para a Action agendada começar a rodar
+- [ ] Preencher `#viagens`: agenda das próximas viagens (ainda não definida) e viagens já realizadas (usuário envia depois). Modelo de card `.viagem-card` está comentado no HTML.
+
+**Ordem fixa (cards = menu = seções)**: 01 MTB & trilhas (#midia, filtro) · 02 Cicloviagem · 03 Ciclo Cangalha · 04 A Grande Volta · 05 Eventos & bike parks (#midia, filtro) · 06 Manual da trilha · 07 Viagens & Passeios · 08 Contato (· 09 Apoie). Menu: item "Experiências & Eventos" → `#midia`. Inscrição em viagens é por e-mail (mailto com assunto).
 
 **Decisions (recent)**:
 
