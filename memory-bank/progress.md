@@ -10,6 +10,11 @@
 - Contato: e-mail como botão de linha inteira (`.contato-mail`); linktr.ee removido. Seção `#apoie` (Apoia.se + membros do YouTube) no fim da página.
 - Links do menu (#secao) usam `scrollToSection()` em `js/app.js`, que corrige a rolagem por ~2,5s se o layout mudar (fotos lazy/Instagram). `--header-h` define o `scroll-padding-top`. Toda `<img loading="lazy">` deve ter `width`/`height`.
 
+- Experiências com 8 cards (`.xp-card--a…h`) na ordem do menu e das seções; cards "Viagens de bike" e "Gravel" removidos. Seção `#viagens` (07) entre Manual e Contato, com estado vazio "agenda em montagem" + CTA por e-mail.
+
+- `#viagens` › Já realizadas: lista única `.feitas` por estado (SP → RJ → MG → SC; etiqueta `.feitas-uf`, rotas marcadas com `.feitas-tag` "Cicloviagem", Bocaina com grupos 4x4/Bike `.feitas-grupo`), 2 colunas, botões numerados `[data-play][data-title]` que tocam no player principal (`data-title` é usado como título quando o vídeo não está em `js/data.js`).
+- Fotos grandes reduzidas para no máx. 1600px, JPEG q75 (~140–570 KB). Padrão para fotos novas. `img/estrada.jpg` é HEIC com extensão .jpg (não usada; converter antes de usar).
+
 **Not started / backlog**
 
 - Liberar "Read and write permissions" em Settings → Actions se o commit da Action falhar.
