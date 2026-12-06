@@ -798,3 +798,25 @@ a.trail-marker:hover, a.trail-marker:focus-visible { translate: 0 -3px; box-shad
 .wa-fab-label { max-width: 0; overflow: hidden; white-space: nowrap; font-weight: 600; font-size: .9rem; transition: max-width .35s var(--ease); }
 .wa-fab:hover .wa-fab-label, .wa-fab:focus-visible .wa-fab-label { max-width: 320px; }
 @media (max-width: 560px) { .wa-fab { right: 16px; bottom: 16px; height: 54px; padding: 0 14px; } }
+
+/* =========================================================
+   Frases "Você sabia?" entre as seções
+   ========================================================= */
+.frase {
+  display: flex; align-items: baseline; gap: .9rem;
+  max-width: min(820px, calc(100% - 2 * var(--pad))); margin: clamp(1.25rem, 3vw, 2rem) auto;
+  padding: .9rem 1.1rem; background: var(--terra); color: var(--paper); border-radius: 8px; font-size: .95rem;
+}
+.frase-ano {
+  flex-shrink: 0; margin: 0;
+  font-family: var(--f-display); font-weight: 800; text-transform: uppercase; letter-spacing: .1em; font-size: .8rem;
+}
+.frase-ano span { background: var(--ink); color: var(--sun); padding: .15rem .45rem; border-radius: 4px; margin-right: .3rem; }
+.frase blockquote { margin: 0; }
+@media (max-width: 600px) { .frase { flex-direction: column; gap: .4rem; } }
+
+/* Quadro de destaque dentro das abas do manual (ex.: Tubeless) */
+.note-box { background: var(--sun); padding: 1.1rem 1.3rem; }
+.note-title { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem; margin: 0 0 .6rem; font-size: 1.05rem; }
+.note-title span { font-family: var(--f-display); font-weight: 800; text-transform: uppercase; letter-spacing: .12em; font-size: .8rem; }
+.note-box ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .45rem; }
