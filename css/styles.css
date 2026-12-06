@@ -221,6 +221,9 @@ em { font-family: var(--f-serif); font-style: italic; font-weight: 400; letter-s
   display: grid; gap: .1rem; transform: rotate(3deg); box-shadow: 6px 6px 0 var(--ink);
   animation: rise 1.1s var(--ease) .45s both;
 }
+a.trail-marker { text-decoration: none; transition: translate .2s var(--ease), box-shadow .2s var(--ease); }
+a.trail-marker:hover, a.trail-marker:focus-visible { translate: 0 -3px; box-shadow: 8px 8px 0 var(--ink); }
+#proximas-viagens { scroll-margin-top: 6rem; }
 .marker-kicker { font-size: .7rem; text-transform: uppercase; letter-spacing: .16em; font-weight: 700; }
 .trail-marker strong { font-family: var(--f-display); font-size: 1.7rem; text-transform: uppercase; font-weight: 900; line-height: 1; }
 .marker-coords { font-size: .75rem; font-variant-numeric: tabular-nums; }
@@ -672,6 +675,7 @@ em { font-family: var(--f-serif); font-style: italic; font-weight: 400; letter-s
 .feita-ficha div { border: 1.5px solid rgba(239, 231, 214, .2); border-radius: 10px; padding: .55rem .7rem; }
 .feita-ficha dt { font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--sun); }
 .feita-ficha dd { margin: .15rem 0 0; font-weight: 700; font-size: .95rem; }
+.feita-ficha .estrela-off { opacity: .3; }
 @media (max-width: 420px) { .feita-ficha { grid-template-columns: 1fr 1fr; } }
 
 /* Formulário de interesse */
@@ -693,11 +697,14 @@ em { font-family: var(--f-serif); font-style: italic; font-weight: 400; letter-s
 .interesse-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem 1rem; }
 .interesse-grid .span-2 { grid-column: 1 / -1; }
 .interesse-grid > label { display: grid; gap: .3rem; font-size: .85rem; font-weight: 700; }
-.interesse-grid input:not([type="radio"]):not([type="checkbox"]) {
+.interesse-grid input:not([type="radio"]):not([type="checkbox"]),
+.interesse-grid textarea {
   font: inherit; font-weight: 400; font-size: 1rem; padding: .7rem .8rem; border-radius: 8px;
   border: 1.5px solid var(--line); background: #fff; color: var(--ink); width: 100%;
 }
-.interesse-grid input:focus { outline: 3px solid var(--sun); outline-offset: 1px; border-color: var(--ink); }
+.interesse-grid textarea { resize: vertical; min-height: 5.5rem; }
+.interesse-grid small { font-weight: 400; color: var(--muted); }
+.interesse-grid input:focus, .interesse-grid textarea:focus { outline: 3px solid var(--sun); outline-offset: 1px; border-color: var(--ink); }
 .interesse-grid fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; }
 .interesse-grid legend { font-size: .85rem; font-weight: 700; margin-bottom: .35rem; padding: 0; }
 .interesse-grid .radio { display: inline-flex; align-items: center; gap: .35rem; font-size: .95rem; }

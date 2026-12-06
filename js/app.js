@@ -507,10 +507,17 @@ const setStatus = (html, kind = '') => {
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-interesse]')
   if (!b) return
-  const viagem = b.dataset.interesse
+  e.preventDefault()
+  const assunto = b.dataset.interesse
+  const lead =
+    b.dataset.lead ||
+    (b.closest('.feita')
+      ? 'Deixe seus dados e eu te aviso das próximas datas e detalhes dessa viagem.'
+      : 'Deixe seus dados e eu entro em contato para conversarmos.')
   interesseForm.reset()
-  interesseForm.elements.viagem.value = viagem
-  $('#interesseTitulo').textContent = viagem
+  interesseForm.elements.assunto.value = assunto
+  $('#interesseTitulo').textContent = assunto
+  $('#interesseLead').textContent = lead
   setStatus('')
   interesse.showModal()
 })
@@ -530,31 +537,41 @@ interesseForm.addEventListener('submit', async (e) => {
   if (d._honey) return // robô
   const nascimento = d.nascimento ? d.nascimento.split('-').reverse().join('/') : ''
   const payload = {
-    _subject: `Interesse: ${d.viagem} — ${d.nome}`,
+    _subject: `Interesse: ${d.assunto} — ${d.nome}`,
     _template: 'table',
     _captcha: 'false',
     _replyto: d.email,
-    Viagem: d.viagem,
+    Assunto: d.assunto,
     'Nome completo': d.nome,
     Telefone: d.telefone,
     'E-mail': d.email,
     'Data de nascimento': nascimento,
     'Cidade / Estado': d.cidade,
-    Sexo: d.sexo,
-    'Consentimento LGPD': 'Sim — autorizou o contato sobre esta viagem',
+    Sexo: d.sexo || 'Não informado',
+    'Consentimento LGPD': 'Sim — autorizou o contato sobre este assunto',
   }
+  const comentario = (d.comentario || '').trim()
+  if (comentario) payload['Comentário'] = comentario
   const btn = f.querySelector('[type="submit"]')
   btn.disabled = true
   setStatus('Enviando…')
+  // FormSubmit às vezes demora: avisa após 4s e desiste após 25s (cai no mailto)
+  const aviso = setTimeout(() => setStatus('Enviando… o servidor está um pouco lento, só mais alguns segundos.'), 4000)
+  const ctrl = new AbortController()
+  const limite = setTimeout(() => ctrl.abort(), 25000)
   try {
+    // FormData (multipart) é "simple request": evita o preflight CORS (OPTIONS), que custa ~1–2s
+    const fd = new FormData()
+    for (const [k, v] of Object.entries(payload)) fd.append(k, v)
     const res = await fetch(`https://formsubmit.co/ajax/${INTERESSE_EMAIL}`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify(payload),
+      headers: { Accept: 'application/json' },
+      body: fd,
+      signal: ctrl.signal,
     })
     const out = await res.json().catch(() => ({}))
     if (!res.ok || String(out.success) !== 'true') throw new Error(out.message || res.status)
-    setStatus(`<strong>Recebido, ${escapeHtml(d.nome.split(' ')[0])}!</strong> Em breve entro em contato sobre ${escapeHtml(d.viagem)}. 🤙`, 'ok')
+    setStatus(`<strong>Recebido, ${escapeHtml(d.nome.split(' ')[0])}!</strong> Em breve entro em contato sobre ${escapeHtml(d.assunto)}. 🤙`, 'ok')
     f.reset()
   } catch {
     const body = Object.entries(payload)
@@ -564,6 +581,8 @@ interesseForm.addEventListener('submit', async (e) => {
     const mailto = `mailto:${INTERESSE_EMAIL}?subject=${encodeURIComponent(payload._subject)}&body=${encodeURIComponent(body)}`
     setStatus(`Não consegui enviar agora. <a href="${mailto}">Enviar pelo seu e-mail →</a>`, 'erro')
   } finally {
+    clearTimeout(aviso)
+    clearTimeout(limite)
     btn.disabled = false
   }
 })
