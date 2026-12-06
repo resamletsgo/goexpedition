@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Let's Go with me | Vem comigo — bike, trilhas e viagens</title>
-  <meta name="description" content="Let's Go with me: experiências de bike, MTB, cicloviagens, gravel, outros esportes e viagens pelo Brasil. Vídeos do YouTube, posts do Instagram, Ciclo Cangalha Experience e A Grande Volta." />
-  <meta property="og:title" content="Let's Go with me | Vem comigo" />
-  <meta property="og:description" content="Trilhas, cicloviagens e aventuras pelo Brasil — filmadas de dentro do pedal." />
+  <title>Let's Expedition — bike, trilhas e viagens</title>
+  <meta name="description" content="Let's Expedition: experiências de bike, MTB, cicloviagens, 4x4 e viagens pelo Brasil. Vídeos do YouTube, posts do Instagram, Ciclo Cangalha Experience e A Grande Volta." />
+  <meta property="og:title" content="Let's Expedition" />
+  <meta property="og:description" content="Trilhas, cicloviagens e aventuras pelo Brasil." />
   <meta property="og:image" content="img/cangalha-trilha-luz.jpg" />
   <meta property="og:locale" content="pt_BR" />
   <meta name="theme-color" content="#1d211c" />
@@ -15,6 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Figtree:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
   <link rel="preconnect" href="https://i.ytimg.com" />
+  <link rel="preconnect" href="https://formsubmit.co" crossorigin />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
@@ -23,9 +24,9 @@
 
   <!-- ============ HEADER ============ -->
   <header class="site-header" id="topo">
-    <a class="brand" href="#topo" aria-label="Let's Go with me — início">
+    <a class="brand" href="#topo" aria-label="Let's Expedition — início">
       <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M4 40 L18 16 L26 28 L32 20 L44 40 Z" fill="currentColor"/><circle cx="35" cy="11" r="4" fill="var(--sun)"/></svg>
-      <span class="brand-text">Let's Go <em>with me</em></span>
+      <span class="brand-text">Let's Go <em>Expedition</em></span>
     </a>
     <nav class="nav" id="nav" aria-label="Principal">
       <a href="#midia">Experiências & Eventos</a>
@@ -52,8 +53,8 @@
           <span class="line">go<span class="dot">.</span></span>
         </h1>
         <p class="hero-sub reveal">
-          <em>Let's Go with me</em> é pedal de verdade: trilhas de MTB, cicloviagens de vários dias, gravel, bike parks,
-          outros esportes e as viagens que aparecem no caminho — filmados de dentro da bike, pra você sentir a estrada antes de ir.
+          <em>Let's Go expedition</em> te leva para cicloviagens, trilhas, bike parks, viagens de 4x4 e
+          para onde seus sonhos e desejos levam — venha descobrir!
         </p>
         <div class="hero-actions reveal">
           <a class="btn btn-terra" href="https://www.youtube.com/@letsgowithme?sub_confirmation=1" target="_blank" rel="noopener">
@@ -80,11 +81,11 @@
         <figure class="hero-photo hero-photo--small">
           <img src="img/mtb-montanha.jpg" alt="Dois ciclistas descendo uma trilha de montanha com vale ao fundo" width="1600" height="1200" loading="lazy" />
         </figure>
-        <div class="trail-marker" aria-label="Próxima parada: Ciclo Cangalha, Aiuruoca, Minas Gerais">
-          <span class="marker-kicker">Próxima parada</span>
-          <strong>Ciclo Cangalha</strong>
-          <span class="marker-coords">Aiuruoca · MG — 21°58′S 44°36′W</span>
-        </div>
+        <a class="trail-marker" href="#proximas-viagens" aria-label="Viagens e Passeios: clique aqui e saiba das próximas viagens">
+          <span class="marker-kicker">Viagens & Passeios</span>
+          <strong>Clique aqui</strong>
+          <span class="marker-coords">e saiba das próximas paradas</span>
+        </a>
       </div>
     </section>
 
@@ -173,7 +174,7 @@
 
       <div class="cta-band reveal">
         <p><strong>Quer viver isso, e não só assistir?</strong> Monto pedais guiados, roteiros sob medida e viagens de bike no seu nível — do primeiro singletrack à travessia de vários dias.</p>
-        <a class="btn btn-ink" href="mailto:contato@letsgoexpedition.com.br?subject=Pedal%20guiado%20%2F%20roteiro">Quero meu roteiro →</a>
+        <button class="btn btn-ink" type="button" data-interesse="Pedal guiado / roteiro">Quero meu roteiro →</button>
       </div>
     </section>
 
@@ -258,7 +259,7 @@
         <p class="section-lead reveal">Viagens de bike de vários dias, com bagagem na bike e sem pressa: cada rota contada dia a dia, da primeira pedalada à chegada. Escolha um trecho e dê o play.</p>
         <div class="ciclo-cta reveal">
           <p><strong>Sua cicloviagem, planejada por quem já pedalou o caminho.</strong> Roteiro dia a dia, dicas de hospedagem e logística — ou vamos juntos e você só se preocupa em pedalar. Veja abaixo algumas das rotas que já percorri.</p>
-          <a class="btn btn-ink" href="mailto:contato@letsgoexpedition.com.br?subject=Cicloviagem">Quero planejar a minha →</a>
+          <button class="btn btn-ink" type="button" data-interesse="Cicloviagem">Quero planejar a minha →</button>
         </div>
       </header>
 
@@ -313,6 +314,7 @@
             <li><button data-play="QbRrrISBwf4"><span>Dia 4</span><strong>Dr. Pedrinho → Rio dos Cedros</strong></button></li>
             <li><button data-play="YzlofDTz1CM"><span>Dia 5</span><strong>Rio dos Cedros → Palmeiras</strong></button></li>
             <li><button data-play="W1uuVuxOEdE"><span>Dia 6</span><strong>Palmeiras → Timbó</strong></button></li>
+            <li><button data-play="Up0ULnHfOLQ" data-title="Serra do Rio do Rastro"><span>Extensão</span><strong>Serra do Rio do Rastro</strong></button></li>
           </ol>
           <button class="anjos-resumo" data-play="27f0loFYInE"><span>Resumo da viagem</span><strong>Três amigos e um destino</strong></button>
         </div>
@@ -356,16 +358,16 @@
       <header class="section-head">
         <p class="kicker reveal">04 — Viagens & Passeios</p>
         <h2 class="reveal">Bora junto <em>na próxima?</em></h2>
-        <p class="section-lead reveal">Viagens em grupo com rota pensada, cachoeiras, turismo de experiência e cultura local. Veja a agenda e garanta sua vaga.</p>
+        <p class="section-lead reveal">Viagens individuais ou em grupo com rota pensada, cachoeiras, turismo de experiência e cultura local. Veja a agenda e garanta sua vaga.</p>
       </header>
 
       <div class="viagens-bloco reveal">
-        <h3 class="viagens-titulo">Próximas viagens</h3>
+        <h3 class="viagens-titulo" id="proximas-viagens">Próximas viagens</h3>
         <div class="viagens-vazio">
           <img src="img/cachoeira.jpg" alt="Cachoeira no meio da mata" width="1200" height="1600" loading="lazy" />
           <div>
-            <p><strong>A agenda está sendo montada.</strong> As próximas datas aparecem aqui em breve. Mande um e-mail e você fica na lista para saber primeiro.</p>
-            <a class="btn btn-ink" href="mailto:contato@letsgoexpedition.com.br?subject=Lista%20das%20pr%C3%B3ximas%20viagens&amp;body=Ol%C3%A1!%20Quero%20receber%20a%20agenda%20das%20pr%C3%B3ximas%20viagens.%0A%0ANome%3A%0ACidade%3A%0AWhatsApp%3A">Quero receber a agenda →</a>
+            <p><strong>A agenda está sendo montada.</strong> Enquanto isso, veja as viagens já realizadas. Tem interesse? <a href="#interesse" data-interesse="Próximas viagens (agenda)" data-lead="Deixe seus dados e eu te aviso assim que a agenda das próximas viagens sair.">Clique aqui.</a></p>
+            <button class="btn btn-ink" type="button" data-interesse="Próximas viagens (agenda)" data-lead="Deixe seus dados e eu te aviso assim que a agenda das próximas viagens sair.">Quero receber a agenda →</button>
           </div>
         </div>
         <!--
@@ -376,7 +378,7 @@
               <p class="viagem-data">10 a 12 de abril de 2027</p>
               <h4>Destino</h4>
               <ul class="viagem-info"><li>3 dias</li><li>Nível moderado</li><li>12 vagas</li></ul>
-              <a class="btn btn-ink" href="mailto:contato@letsgoexpedition.com.br?subject=Inscri%C3%A7%C3%A3o%20%E2%80%94%20Destino">Quero me inscrever →</a>
+              <button class="btn btn-ink" type="button" data-interesse="Inscrição — Destino">Quero me inscrever →</button>
             </div>
           </article>
         -->
@@ -406,9 +408,9 @@
               <h3>Caminho da Fé</h3>
               <p>Principal rota de peregrinação do Brasil: de Águas da Prata até o Santuário Nacional de Aparecida, cruzando a Serra da Mantiqueira.</p>
               <dl class="feita-ficha">
-                <div><dt>Dificuldade</dt><dd>a confirmar</dd></div>
-                <div><dt>Dias de viagem</dt><dd>5 dias</dd></div>
-                <div><dt>Distância</dt><dd>a confirmar</dd></div>
+                <div><dt>Dificuldade</dt><dd aria-label="5 de 5 estrelas">★★★★★</dd></div>
+                <div><dt>Dias de viagem</dt><dd>5/6 dias</dd></div>
+                <div><dt>Distância</dt><dd>320 km</dd></div>
               </dl>
               <button class="btn btn-sun btn-sm" type="button" data-interesse="Caminho da Fé">Tenho interesse →</button>
             </div>
@@ -425,11 +427,11 @@
             <div class="anjos-head">
               <span class="cg-tag">SP · 4x4 e bike</span>
               <h3>Serra da Bocaina</h3>
-              <p>A Serra da Bocaina de dois jeitos: uma expedição de 4x4 com a Universo Outdoor Expedição e uma aventura de bike por estradas de serra, com subidas longas e descidas de tirar o fôlego.</p>
+              <p>A Serra da Bocaina pode ser explorada de dois jeitos, de bike ou de 4x4, com cachoeiras, muita natureza, subidas longas e descidas de tirar o fôlego.</p>
               <dl class="feita-ficha">
-                <div><dt>Dificuldade</dt><dd>a confirmar</dd></div>
-                <div><dt>Dias de viagem</dt><dd>a confirmar</dd></div>
-                <div><dt>Distância</dt><dd>a confirmar</dd></div>
+                <div><dt>Dificuldade</dt><dd>Diversos níveis</dd></div>
+                <div><dt>Dias de viagem</dt><dd>a combinar</dd></div>
+                <div><dt>Distância</dt><dd>a combinar</dd></div>
               </dl>
               <button class="btn btn-sun btn-sm" type="button" data-interesse="Serra da Bocaina">Tenho interesse →</button>
             </div>
@@ -446,9 +448,9 @@
               <h3>Serra Verde</h3>
               <p>Uma viagem pelo estado do Rio de Janeiro: Teresópolis → Sumidouro → Friburgo → Três Picos → Petrópolis.</p>
               <dl class="feita-ficha">
-                <div><dt>Dificuldade</dt><dd>a confirmar</dd></div>
-                <div><dt>Dias de viagem</dt><dd>3 dias</dd></div>
-                <div><dt>Distância</dt><dd>a confirmar</dd></div>
+                <div><dt>Dificuldade</dt><dd aria-label="4 de 5 estrelas">★★★★<span class="estrela-off">★</span></dd></div>
+                <div><dt>Dias de viagem</dt><dd>de 1 a 4 dias</dd></div>
+                <div><dt>Distância</dt><dd>230 km</dd></div>
               </dl>
               <button class="btn btn-sun btn-sm" type="button" data-interesse="Serra Verde">Tenho interesse →</button>
             </div>
@@ -463,11 +465,11 @@
             <div class="anjos-head">
               <span class="cg-tag">RJ · MTB e e-bike</span>
               <h3>Região Serrana</h3>
-              <p>Pedal pela Região Serrana fluminense: Três Picos de e-bike, com imagens de drone, e novos caminhos explorados de MTB.</p>
+              <p>Pedal pela Região Serrana fluminense: Três Picos, Secretário, Vale das Videriras, Teresópolis e tantos outros caminhos.</p>
               <dl class="feita-ficha">
-                <div><dt>Dificuldade</dt><dd>a confirmar</dd></div>
-                <div><dt>Dias de viagem</dt><dd>a confirmar</dd></div>
-                <div><dt>Distância</dt><dd>a confirmar</dd></div>
+                <div><dt>Dificuldade</dt><dd>Diversos níveis</dd></div>
+                <div><dt>Dias de viagem</dt><dd>a combinar</dd></div>
+                <div><dt>Distância</dt><dd>a combinar</dd></div>
               </dl>
               <button class="btn btn-sun btn-sm" type="button" data-interesse="Região Serrana">Tenho interesse →</button>
             </div>
@@ -481,11 +483,11 @@
             <div class="anjos-head">
               <span class="cg-tag">MG · Cicloviagem</span>
               <h3>Caminho dos Anjos</h3>
-              <p>Uma viagem solo pelas serras do sul de Minas: Cangalha → Baependi → Caxambu → São Lourenço → Passa Quatro → Itanhandu → Alagoa → Cangalha.</p>
+              <p>Uma viagem Serra da Mantiqueira, no Sul de Minas Gerais, contornando o Parque Estadual da Serra do Papagaio.</p>
               <dl class="feita-ficha">
-                <div><dt>Dificuldade</dt><dd>a confirmar</dd></div>
-                <div><dt>Dias de viagem</dt><dd>3 dias</dd></div>
-                <div><dt>Distância</dt><dd>a confirmar</dd></div>
+                <div><dt>Dificuldade</dt><dd aria-label="4 de 5 estrelas">★★★★<span class="estrela-off">★</span></dd></div>
+                <div><dt>Dias de viagem</dt><dd>1 a 3 dias</dd></div>
+                <div><dt>Distância</dt><dd>220 km</dd></div>
               </dl>
               <button class="btn btn-sun btn-sm" type="button" data-interesse="Caminho dos Anjos">Tenho interesse →</button>
             </div>
@@ -501,11 +503,11 @@
             <div class="anjos-head">
               <span class="cg-tag">MG · Cicloviagem</span>
               <h3>Volta das Transições</h3>
-              <p>Roteiro de cicloturismo que percorre dez municípios e 25 localidades, vilas e povoados do Circuito Serras de Ibitipoca.</p>
+              <p>1º roteiro de cicloturismo da zona da mata de Minas Gerais, percorrendo 25 localidades, vilas e povoados do Circuito Serras de Ibitipoca.</p>
               <dl class="feita-ficha">
-                <div><dt>Dificuldade</dt><dd>a confirmar</dd></div>
+                <div><dt>Dificuldade</dt><dd aria-label="4 de 5 estrelas">★★★★<span class="estrela-off">★</span></dd></div>
                 <div><dt>Dias de viagem</dt><dd>7 dias</dd></div>
-                <div><dt>Distância</dt><dd>a confirmar</dd></div>
+                <div><dt>Distância</dt><dd>390 km</dd></div>
               </dl>
               <button class="btn btn-sun btn-sm" type="button" data-interesse="Volta das Transições">Tenho interesse →</button>
             </div>
@@ -525,11 +527,11 @@
             <div class="anjos-head">
               <span class="cg-tag">MG · MTB</span>
               <h3>Nova Lima</h3>
-              <p>Trilhas de MTB em Nova Lima e arredores, na região metropolitana de BH: Projeto Trilhas, Vale do Sol, Serra da Calçada e um rolê de e-MTB em Brumadinho.</p>
+              <p>É uma região repleta de trilhas, onde fica o Projeto Trilhas, Vale do Sol, Serra da Calçada, Topo do Mundo e várias outras.</p>
               <dl class="feita-ficha">
-                <div><dt>Dificuldade</dt><dd>a confirmar</dd></div>
-                <div><dt>Dias de viagem</dt><dd>a confirmar</dd></div>
-                <div><dt>Distância</dt><dd>a confirmar</dd></div>
+                <div><dt>Dificuldade</dt><dd>Diversos níveis</dd></div>
+                <div><dt>Dias de viagem</dt><dd>a combinar</dd></div>
+                <div><dt>Distância</dt><dd>a combinar</dd></div>
               </dl>
               <button class="btn btn-sun btn-sm" type="button" data-interesse="Nova Lima">Tenho interesse →</button>
             </div>
@@ -545,11 +547,11 @@
             <div class="anjos-head">
               <span class="cg-tag">MG · MTB</span>
               <h3>Alagoa &amp; Aiuruoca</h3>
-              <p>Sul de Minas raiz: o túnel do tempo da Serra do Papagaio e a Rota Matutu do Ciclo Cangalha, entre cachoeiras, estradas de terra e vilarejos.</p>
+              <p>Sul de Minas raiz: com trilhas e experiencias incriveis. Conheça o Ciclo cangalha, a Serra do Papagaio, a Rota Matutu, entre cachoeiras, estradas de terra, vilarejos e aquela comida mineira.</p>
               <dl class="feita-ficha">
-                <div><dt>Dificuldade</dt><dd>a confirmar</dd></div>
-                <div><dt>Dias de viagem</dt><dd>a confirmar</dd></div>
-                <div><dt>Distância</dt><dd>a confirmar</dd></div>
+                <div><dt>Dificuldade</dt><dd>Diversos níveis</dd></div>
+                <div><dt>Dias de viagem</dt><dd>a combinar</dd></div>
+                <div><dt>Distância</dt><dd>a combinar</dd></div>
               </dl>
               <button class="btn btn-sun btn-sm" type="button" data-interesse="Alagoa &amp; Aiuruoca">Tenho interesse →</button>
             </div>
@@ -563,11 +565,11 @@
             <div class="anjos-head">
               <span class="cg-tag">MG · MTB</span>
               <h3>Lima Duarte &amp; Ibitipoca</h3>
-              <p>CarnaBike 2026: Ibitipoca com paisagens belíssimas e muita subida, e novas rotas exploradas em Pedro Teixeira.</p>
+              <p>A região de Ibitipoca tem paisagens belíssimas, cachoeiras e muita subida.</p>
               <dl class="feita-ficha">
-                <div><dt>Dificuldade</dt><dd>a confirmar</dd></div>
-                <div><dt>Dias de viagem</dt><dd>a confirmar</dd></div>
-                <div><dt>Distância</dt><dd>a confirmar</dd></div>
+                <div><dt>Dificuldade</dt><dd>Diversos níveis</dd></div>
+                <div><dt>Dias de viagem</dt><dd>a combinar</dd></div>
+                <div><dt>Distância</dt><dd>a combinar</dd></div>
               </dl>
               <button class="btn btn-sun btn-sm" type="button" data-interesse="Lima Duarte &amp; Ibitipoca">Tenho interesse →</button>
             </div>
@@ -581,11 +583,11 @@
             <div class="anjos-head">
               <span class="cg-tag">MG · MTB e e-bike</span>
               <h3>Estrada Real</h3>
-              <p>Trechos da Estrada Real em Minas: Tiradentes e a Trilha do Carteiro, a Trilha do Grilo em Carrancas, Itatiaia em Ouro Branco e Lavras Novas em Ouro Preto.</p>
+              <p>A Estrada Real completa ou trechos dela em Minas: Como Tiradentes, Carrancas, Ouro Branco, Ouro Preto e muitas outras.</p>
               <dl class="feita-ficha">
-                <div><dt>Dificuldade</dt><dd>a confirmar</dd></div>
-                <div><dt>Dias de viagem</dt><dd>a confirmar</dd></div>
-                <div><dt>Distância</dt><dd>a confirmar</dd></div>
+                <div><dt>Dificuldade</dt><dd>Diversos níveis</dd></div>
+                <div><dt>Dias de viagem</dt><dd>a combinar</dd></div>
+                <div><dt>Distância</dt><dd>a combinar</dd></div>
               </dl>
               <button class="btn btn-sun btn-sm" type="button" data-interesse="Estrada Real">Tenho interesse →</button>
             </div>
@@ -602,11 +604,11 @@
             <div class="anjos-head">
               <span class="cg-tag">SC · Cicloviagem</span>
               <h3>Vale Europeu</h3>
-              <p>Região turística no Médio Vale do Itajaí, em Santa Catarina: seis dias de pedal entre colônias, vales e serras.</p>
+              <p>Região turística no Médio Vale do Itajaí, em Santa Catarina, passando entre colônias, vales e serras. Pode extender a viagem para a Serra do Rio do Rastro</p>
               <dl class="feita-ficha">
-                <div><dt>Dificuldade</dt><dd>a confirmar</dd></div>
-                <div><dt>Dias de viagem</dt><dd>6 dias</dd></div>
-                <div><dt>Distância</dt><dd>a confirmar</dd></div>
+                <div><dt>Dificuldade</dt><dd aria-label="3 de 5 estrelas">★★★<span class="estrela-off">★★</span></dd></div>
+                <div><dt>Dias de viagem</dt><dd>6 a 7 dias</dd></div>
+                <div><dt>Distância</dt><dd>275 km</dd></div>
               </dl>
               <button class="btn btn-sun btn-sm" type="button" data-interesse="Vale Europeu">Tenho interesse →</button>
             </div>
@@ -617,6 +619,7 @@
                 <li><button data-play="QbRrrISBwf4"><span>Dia 4</span><strong>Dr. Pedrinho → Rio dos Cedros</strong></button></li>
                 <li><button data-play="YzlofDTz1CM"><span>Dia 5</span><strong>Rio dos Cedros → Palmeiras</strong></button></li>
                 <li><button data-play="W1uuVuxOEdE"><span>Dia 6</span><strong>Palmeiras → Timbó</strong></button></li>
+                <li><button data-play="Up0ULnHfOLQ" data-title="Serra do Rio do Rastro"><span>Extensão</span><strong>Serra do Rio do Rastro</strong></button></li>
               </ol>
               <button class="anjos-resumo" data-play="27f0loFYInE"><span>Resumo da viagem</span><strong>Três amigos e um destino</strong></button>
           </div>
@@ -626,7 +629,7 @@
 
       <div class="cta-band reveal">
         <p><strong>Tem um grupo e quer uma viagem só sua?</strong> Monto o roteiro sob medida: destino, hospedagem e experiências.</p>
-        <a class="btn btn-ink" href="mailto:contato@letsgoexpedition.com.br?subject=Viagem%20sob%20medida">Montar minha viagem →</a>
+        <button class="btn btn-ink" type="button" data-interesse="Viagem sob medida">Montar minha viagem →</button>
       </div>
     </section>
 
@@ -655,7 +658,7 @@
  
         <div class="cangalha-cta reveal">
           <p><strong>Leve seu grupo, empresa ou família para viver o Cangalha.</strong> Cicloturismo com cultura local, comida da roça e trilhas na serra — e cotas para parceiros que querem fazer parte do projeto.</p>
-          <a class="btn btn-ink" href="mailto:contato@letsgoexpedition.com.br?subject=Ciclo%20Cangalha">Quero mais detalhes →</a>
+          <button class="btn btn-ink" type="button" data-interesse="Ciclo Cangalha">Quero mais detalhes →</button>
         </div>
     </section>
 
@@ -685,7 +688,7 @@
 
       <div class="cta-band reveal">
         <p><strong>Pedal guiado na Grande Volta.</strong> Conheça as melhores trilhas com quem cuida delas — para grupos, iniciantes e quem quer evoluir na técnica.</p>
-        <a class="btn btn-ink" href="mailto:contato@letsgoexpedition.com.br?subject=Pedal%20na%20Grande%20Volta">Agendar meu pedal →</a>
+        <button class="btn btn-ink" type="button" data-interesse="Pedal na Grande Volta">Agendar meu pedal →</button>
       </div>
     </section>
 
@@ -780,7 +783,7 @@
 
       <div class="cta-band reveal">
         <p><strong>Prefere aprender na prática?</strong> Aula de técnica na trilha, ajuda para escolher a bike certa e preparação para a sua primeira viagem.</p>
-        <a class="btn btn-ink" href="mailto:contato@letsgoexpedition.com.br?subject=Aula%20%2F%20consultoria">Quero uma aula →</a>
+        <button class="btn btn-ink" type="button" data-interesse="Aula / consultoria">Quero uma aula →</button>
       </div>
     </section>
 
@@ -832,27 +835,28 @@
       <button class="interesse-fechar" type="button" data-fechar aria-label="Fechar">×</button>
       <p class="kicker">Tenho interesse</p>
       <h3 id="interesseTitulo">Viagem</h3>
-      <p class="interesse-lead">Deixe seus dados e eu te aviso das próximas datas e detalhes dessa viagem.</p>
+      <p class="interesse-lead" id="interesseLead">Deixe seus dados e eu te aviso das próximas datas e detalhes dessa viagem.</p>
 
-      <input type="hidden" name="viagem" />
+      <input type="hidden" name="assunto" />
       <input type="text" name="_honey" class="interesse-honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
       <div class="interesse-grid">
         <label class="span-2">Nome completo<input name="nome" required autocomplete="name" /></label>
-        <label>Telefone / WhatsApp<input name="telefone" type="tel" required autocomplete="tel" inputmode="tel" placeholder="(31) 99999-9999" /></label>
+        <label>Telefone / WhatsApp<input name="telefone" type="tel" required autocomplete="tel" inputmode="tel" placeholder="(21) 99999-9999" /></label>
         <label>E-mail<input name="email" type="email" required autocomplete="email" /></label>
         <label>Data de nascimento<input name="nascimento" type="date" required autocomplete="bday" /></label>
-        <label>Cidade / Estado<input name="cidade" required autocomplete="address-level2" placeholder="Belo Horizonte / MG" /></label>
+        <label>Cidade / Estado<input name="cidade" required autocomplete="address-level2" placeholder="Rio de Janeiro / RJ" /></label>
         <fieldset class="span-2">
-          <legend>Sexo</legend>
-          <label class="radio"><input type="radio" name="sexo" value="Feminino" required /> Feminino</label>
+          <legend>Sexo <small>(opcional)</small></legend>
+          <label class="radio"><input type="radio" name="sexo" value="Feminino" /> Feminino</label>
           <label class="radio"><input type="radio" name="sexo" value="Masculino" /> Masculino</label>
           <label class="radio"><input type="radio" name="sexo" value="Outro" /> Outro</label>
           <label class="radio"><input type="radio" name="sexo" value="Prefiro não informar" /> Prefiro não informar</label>
         </fieldset>
+        <label class="span-2">Comentário <small>(opcional)</small><textarea name="comentario" rows="3" placeholder="Dúvidas, datas, nível de experiência… o que quiser contar."></textarea></label>
         <label class="check span-2">
           <input type="checkbox" name="consentimento" value="Sim" required />
-          <span>Autorizo a Let's Go a usar meus dados para entrar em contato sobre esta viagem, conforme a LGPD (Lei 13.709/2018). Os dados não serão compartilhados com terceiros e posso pedir a exclusão a qualquer momento pelo e-mail contato@letsgoexpedition.com.br.</span>
+          <span>Autorizo a Let's Go a usar meus dados para entrar em contato sobre este assunto, conforme a LGPD (Lei 13.709/2018). Os dados não serão compartilhados com terceiros e posso pedir a exclusão a qualquer momento pelo e-mail contato@letsgoexpedition.com.br.</span>
         </label>
       </div>
 
@@ -870,7 +874,7 @@
   </a>
 
   <footer class="site-footer">
-    <span>© <span id="ano">2026</span> Let's Go with me · Vem comigo</span>
+    <span>© <span id="ano">2026</span> Let's Expedition</span>
     <a href="#topo">Voltar ao topo ↑</a>
   </footer>
   <script src="js/data.js"></script>
