@@ -12,7 +12,9 @@
 
 - Experiências com 8 cards (`.xp-card--a…h`) na ordem do menu e das seções; cards "Viagens de bike" e "Gravel" removidos. Seção `#viagens` (07) entre Manual e Contato, com estado vazio "agenda em montagem" + CTA por e-mail.
 
-- `#viagens` › Já realizadas: lista única `.feitas` por estado (SP → RJ → MG → SC; etiqueta `.feitas-uf`, rotas marcadas com `.feitas-tag` "Cicloviagem", Bocaina com grupos 4x4/Bike `.feitas-grupo`), 2 colunas, botões numerados `[data-play][data-title]` que tocam no player principal (`data-title` é usado como título quando o vídeo não está em `js/data.js`).
+- `#viagens` › Já realizadas: abas + painéis iguais à Cicloviagem (`.rota-tabs[data-hash="viagens"]` + `.anjos.feita`), 11 viagens SP → RJ → MG → SC, link `#viagens/<slug>`. Cada painel: tag UF · tipo, descrição, ficha `.feita-ficha` (Dificuldade / Dias de viagem / Distância — vários "a confirmar") e botão `[data-interesse]`. Abas genéricas: `rotaGroups` em `js/app.js` (um grupo por `.rota-tabs[data-hash]`).
+- Formulário de interesse: `<dialog id="interesse">` (nome, telefone, e-mail, nascimento, cidade/UF, sexo, consentimento LGPD obrigatório, honeypot `_honey`) → POST JSON para `formsubmit.co/ajax/contato@letsgoexpedition.com.br`; falha → link mailto com os dados. 1º envio exige ativação no e-mail.
+- (histórico) A lista anterior `.feitas` usava botões numerados `[data-play][data-title]` que tocam no player principal (`data-title` é usado como título quando o vídeo não está em `js/data.js`).
 - Fotos grandes reduzidas para no máx. 1600px, JPEG q75 (~140–570 KB). Padrão para fotos novas. `img/estrada.jpg` é HEIC com extensão .jpg (não usada; converter antes de usar).
 
 **Not started / backlog**

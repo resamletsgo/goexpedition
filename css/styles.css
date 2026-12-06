@@ -666,29 +666,51 @@ em { font-family: var(--f-serif); font-style: italic; font-weight: 400; letter-s
 .viagem-body h4 { font-family: var(--f-display); font-weight: 800; text-transform: uppercase; font-size: 1.5rem; line-height: 1; margin: 0; }
 .viagem-info { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
 .viagem-info li { font-size: .85rem; padding: .2rem .6rem; border: 1.5px solid var(--ink); border-radius: 999px; }
-/* Já realizadas: lista compacta */
+/* Já realizadas: abas + painéis (reaproveita .rota-tabs / .anjos da Cicloviagem) */
 .viagens-bloco > .viagens-nota { margin-bottom: 1.1rem; }
-.feitas { list-style: none; margin: 0; padding: 0; columns: 2 380px; column-gap: 2.5rem; }
-.feitas li {
-  break-inside: avoid; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem .8rem;
-  padding: .6rem 0; border-bottom: 1px solid var(--line);
+.feita-ficha { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; margin: 1.2rem 0; }
+.feita-ficha div { border: 1.5px solid rgba(239, 231, 214, .2); border-radius: 10px; padding: .55rem .7rem; }
+.feita-ficha dt { font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--sun); }
+.feita-ficha dd { margin: .15rem 0 0; font-weight: 700; font-size: .95rem; }
+@media (max-width: 420px) { .feita-ficha { grid-template-columns: 1fr 1fr; } }
+
+/* Formulário de interesse */
+.interesse {
+  width: min(640px, calc(100% - 2rem)); max-height: calc(100dvh - 2rem); padding: 0; border: 0; border-radius: var(--radius);
+  background: var(--paper); color: var(--ink); box-shadow: 0 30px 80px rgba(0, 0, 0, .35);
 }
-.feitas-nome { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; font-weight: 600; }
-.feitas-uf {
-  font-family: var(--f-display); font-weight: 800; font-size: .78rem; letter-spacing: .06em;
-  background: var(--ink); color: var(--paper); padding: .1rem .4rem; border-radius: 4px;
+.interesse::backdrop { background: rgba(29, 33, 28, .7); backdrop-filter: blur(3px); }
+.interesse[open] { animation: rota-in .3s var(--ease); }
+.interesse-form { position: relative; padding: clamp(1.4rem, 4vw, 2.2rem); }
+.interesse-form .kicker { margin-bottom: .4rem; }
+.interesse h3 { font-family: var(--f-display); font-weight: 900; text-transform: uppercase; font-size: clamp(1.7rem, 4vw, 2.4rem); line-height: .95; margin: 0 2rem .5rem 0; }
+.interesse-lead { color: var(--muted); margin: 0 0 1.2rem; }
+.interesse-fechar {
+  position: absolute; top: .8rem; right: .8rem; width: 40px; height: 40px; border-radius: 50%; border: 0;
+  background: var(--ink); color: var(--paper); font-size: 1.5rem; line-height: 1; cursor: pointer;
 }
-.feitas-tag { font-style: normal; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--terra); }
-.feitas-vids { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem; }
-.feitas-grupo { font-size: .75rem; font-weight: 700; text-transform: uppercase; color: var(--muted); margin: 0 .1rem 0 .3rem; }
-.feitas-grupo:first-child { margin-left: 0; }
-.feitas-vids button {
-  width: 30px; height: 30px; border-radius: 50%; border: 0; cursor: pointer; font-size: .78rem; font-weight: 700;
-  background: var(--paper); color: var(--ink); transition: background-color .2s, color .2s;
+.interesse-fechar:hover { background: var(--terra); }
+.interesse-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem 1rem; }
+.interesse-grid .span-2 { grid-column: 1 / -1; }
+.interesse-grid > label { display: grid; gap: .3rem; font-size: .85rem; font-weight: 700; }
+.interesse-grid input:not([type="radio"]):not([type="checkbox"]) {
+  font: inherit; font-weight: 400; font-size: 1rem; padding: .7rem .8rem; border-radius: 8px;
+  border: 1.5px solid var(--line); background: #fff; color: var(--ink); width: 100%;
 }
-/* Extras (Planejamento / Resumo) em amarelo para diferenciar dos dias */
-.feitas-vids button[title="Resumo"], .feitas-vids button[title="Planejamento"] { background: var(--sun); }
-.feitas-vids button:hover { background: var(--terra); color: var(--paper); }
+.interesse-grid input:focus { outline: 3px solid var(--sun); outline-offset: 1px; border-color: var(--ink); }
+.interesse-grid fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; }
+.interesse-grid legend { font-size: .85rem; font-weight: 700; margin-bottom: .35rem; padding: 0; }
+.interesse-grid .radio { display: inline-flex; align-items: center; gap: .35rem; font-size: .95rem; }
+.interesse-grid .check { display: flex; gap: .6rem; align-items: flex-start; font-size: .82rem; font-weight: 400; line-height: 1.45; color: var(--muted); }
+.interesse-grid .check input { margin-top: .2rem; flex: none; width: 18px; height: 18px; accent-color: var(--ink); }
+.interesse-honey { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.interesse-status { margin: 1rem 0 0; min-height: 1.2em; font-size: .95rem; }
+.interesse-status[data-kind="ok"] { padding: .8rem 1rem; border-radius: 8px; background: var(--sun); }
+.interesse-status[data-kind="erro"] { padding: .8rem 1rem; border-radius: 8px; background: rgba(196, 87, 44, .12); color: var(--terra-2); }
+.interesse-status a { color: inherit; font-weight: 700; }
+.interesse-acoes { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
+.interesse-acoes .btn[disabled] { opacity: .6; cursor: progress; }
+@media (max-width: 560px) { .interesse-grid { grid-template-columns: 1fr; } }
 @media (max-width: 700px) {
   .viagens-vazio { grid-template-columns: 1fr; }
   .viagens-vazio > img { max-height: 220px; min-height: 0; aspect-ratio: 16/9; }

@@ -270,34 +270,42 @@ document.addEventListener('click', (e) => {
   scrollToPlayer()
 })
 
-/* ---------------- Cicloviagem: abas de rotas ---------------- */
-const rotaTabs = $$('.rota-tabs [role="tab"]')
-const showRota = (tab, { focus = false, updateHash = false } = {}) => {
-  rotaTabs.forEach((t) => {
-    const on = t === tab
-    t.setAttribute('aria-selected', String(on))
-    t.tabIndex = on ? 0 : -1
-    $('#' + t.getAttribute('aria-controls')).hidden = !on
+/* ---------------- Abas de rotas (Cicloviagem e Viagens realizadas) ---------------- */
+// Cada .rota-tabs[data-hash] é um grupo independente; link direto: #<data-hash>/<slug>
+const rotaSlug = (tab) => tab.dataset.slug || tab.id.replace('tab-', '')
+const rotaGroups = $$('.rota-tabs[data-hash]').map((list) => {
+  const tabs = [...list.querySelectorAll('[role="tab"]')]
+  const hash = list.dataset.hash
+  const show = (tab, { focus = false, updateHash = false } = {}) => {
+    tabs.forEach((t) => {
+      const on = t === tab
+      t.setAttribute('aria-selected', String(on))
+      t.tabIndex = on ? 0 : -1
+      $('#' + t.getAttribute('aria-controls')).hidden = !on
+    })
+    if (focus) tab.focus()
+    tab.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+    if (updateHash) history.replaceState(null, '', `#${hash}/${rotaSlug(tab)}`)
+  }
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => show(tab, { updateHash: true }))
+    tab.addEventListener('keydown', (e) => {
+      const k = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key]
+      if (k === undefined) return
+      e.preventDefault()
+      show(tabs[(k + tabs.length) % tabs.length], { focus: true, updateHash: true })
+    })
   })
-  if (focus) tab.focus()
-  tab.scrollIntoView({ block: 'nearest', inline: 'nearest' })
-  if (updateHash) history.replaceState(null, '', '#cicloviagem/' + tab.id.replace('tab-', ''))
-}
-rotaTabs.forEach((tab, i) => {
-  tab.addEventListener('click', () => showRota(tab, { updateHash: true }))
-  tab.addEventListener('keydown', (e) => {
-    const k = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: rotaTabs.length - 1 }[e.key]
-    if (k === undefined) return
-    e.preventDefault()
-    showRota(rotaTabs[(k + rotaTabs.length) % rotaTabs.length], { focus: true, updateHash: true })
-  })
+  return { hash, tabs, show }
 })
 const rotaFromHash = () => {
-  const m = location.hash.match(/^#cicloviagem\/([\w-]+)/)
-  const tab = m && $('#tab-' + m[1])
+  const m = location.hash.match(/^#([\w-]+)\/([\w-]+)/)
+  if (!m) return
+  const g = rotaGroups.find((x) => x.hash === m[1])
+  const tab = g && g.tabs.find((t) => rotaSlug(t) === m[2])
   if (!tab) return
-  showRota(tab)
-  scrollToSection($('#cicloviagem'))
+  g.show(tab)
+  scrollToSection($('#' + g.hash))
 }
 rotaFromHash()
 window.addEventListener('hashchange', rotaFromHash)
@@ -450,6 +458,19 @@ igTabs.innerHTML = INSTAGRAM_PROFILES.map(
   (x, i) => `<button role="tab" data-handle="${x.handle}" aria-selected="${i === 0}">@${x.handle}</button>`,
 ).join('')
 
+// Botões [data-ig] (Cangalha, Grande Volta) sobem até o Instagram do site já com o perfil escolhido.
+// Ctrl/Cmd/Shift-clique e clique do meio continuam abrindo o Instagram normalmente.
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('a[data-ig]')
+  if (!a || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+  if (!INSTAGRAM_PROFILES.some((x) => x.handle === a.dataset.ig)) return
+  e.preventDefault()
+  igIo.disconnect()
+  igActive = a.dataset.ig
+  renderInstagram()
+  scrollToSection($('.ig'))
+})
+
 /* ---------------- Manual tabs ---------------- */
 const tabs = $$('.manual-tabs [role="tab"]')
 function activateTab(tab) {
@@ -468,6 +489,83 @@ tabs.forEach((t, i) => {
     next.focus()
     activateTab(next)
   })
+})
+
+/* ---------------- Formulário de interesse (FormSubmit → e-mail) ---------------- */
+// Site estático: o FormSubmit recebe o formulário e envia para o e-mail abaixo.
+// No 1º envio o FormSubmit manda um link de ativação para esse e-mail (clicar uma vez).
+const INTERESSE_EMAIL = 'contato@letsgoexpedition.com.br'
+const interesse = $('#interesse')
+const interesseForm = $('#interesseForm')
+const interesseStatus = $('#interesseStatus')
+
+const setStatus = (html, kind = '') => {
+  interesseStatus.innerHTML = html
+  interesseStatus.dataset.kind = kind
+}
+
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-interesse]')
+  if (!b) return
+  const viagem = b.dataset.interesse
+  interesseForm.reset()
+  interesseForm.elements.viagem.value = viagem
+  $('#interesseTitulo').textContent = viagem
+  setStatus('')
+  interesse.showModal()
+})
+interesse.addEventListener('click', (e) => {
+  // Fecha no botão "×"/Cancelar ou clicando fora da caixa
+  if (e.target.closest('[data-fechar]') || e.target === interesse) interesse.close()
+})
+
+interesseForm.addEventListener('submit', async (e) => {
+  e.preventDefault()
+  const f = interesseForm
+  if (!f.checkValidity()) {
+    f.reportValidity()
+    return
+  }
+  const d = Object.fromEntries(new FormData(f))
+  if (d._honey) return // robô
+  const nascimento = d.nascimento ? d.nascimento.split('-').reverse().join('/') : ''
+  const payload = {
+    _subject: `Interesse: ${d.viagem} — ${d.nome}`,
+    _template: 'table',
+    _captcha: 'false',
+    _replyto: d.email,
+    Viagem: d.viagem,
+    'Nome completo': d.nome,
+    Telefone: d.telefone,
+    'E-mail': d.email,
+    'Data de nascimento': nascimento,
+    'Cidade / Estado': d.cidade,
+    Sexo: d.sexo,
+    'Consentimento LGPD': 'Sim — autorizou o contato sobre esta viagem',
+  }
+  const btn = f.querySelector('[type="submit"]')
+  btn.disabled = true
+  setStatus('Enviando…')
+  try {
+    const res = await fetch(`https://formsubmit.co/ajax/${INTERESSE_EMAIL}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(payload),
+    })
+    const out = await res.json().catch(() => ({}))
+    if (!res.ok || String(out.success) !== 'true') throw new Error(out.message || res.status)
+    setStatus(`<strong>Recebido, ${escapeHtml(d.nome.split(' ')[0])}!</strong> Em breve entro em contato sobre ${escapeHtml(d.viagem)}. 🤙`, 'ok')
+    f.reset()
+  } catch {
+    const body = Object.entries(payload)
+      .filter(([k]) => !k.startsWith('_'))
+      .map(([k, v]) => `${k}: ${v}`)
+      .join('\n')
+    const mailto = `mailto:${INTERESSE_EMAIL}?subject=${encodeURIComponent(payload._subject)}&body=${encodeURIComponent(body)}`
+    setStatus(`Não consegui enviar agora. <a href="${mailto}">Enviar pelo seu e-mail →</a>`, 'erro')
+  } finally {
+    btn.disabled = false
+  }
 })
 
 $('#ano').textContent = new Date().getFullYear()
