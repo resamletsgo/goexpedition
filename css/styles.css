@@ -632,6 +632,7 @@ a.trail-marker:hover, a.trail-marker:focus-visible { translate: 0 -3px; box-shad
 .manual-panel { display: grid; grid-template-columns: 5fr 7fr; animation: fade .5s var(--ease); }
 .manual-panel[hidden] { display: none; }
 .manual-panel > img { width: 100%; height: 100%; object-fit: cover; min-height: 360px; }
+.manual-panel > img.fit { object-fit: contain; background: transparent; }
 .manual-panel > div { padding: clamp(1.5rem, 3.5vw, 3rem); }
 .manual-panel h3 { font-family: var(--f-display); font-weight: 900; text-transform: uppercase; font-size: clamp(1.8rem, 3vw, 2.6rem); margin-bottom: 1.4rem; }
 .defs { margin: 0; display: grid; gap: 0; }
@@ -643,6 +644,7 @@ a.trail-marker:hover, a.trail-marker:focus-visible { translate: 0 -3px; box-shad
 @media (max-width: 860px) {
   .manual-panel { grid-template-columns: 1fr; }
   .manual-panel > img { min-height: 0; aspect-ratio: 16/9; }
+  .manual-panel > img.fit { aspect-ratio: auto; height: auto; }
   .defs div { grid-template-columns: 1fr; gap: .2rem; }
 }
 
