@@ -4,10 +4,10 @@
 
 **In progress**:
 
-- [ ] Merge de `cursor/cicloviagem-e48a` no `main` para a Action agendada começar a rodar
+- [x] Merge de `cursor/cicloviagem-e48a` no `main` (PR #13, 2026-12-05)
 - [ ] Preencher `#viagens`: agenda das próximas viagens (ainda não definida) e viagens já realizadas (usuário envia depois). Modelo de card `.viagem-card` está comentado no HTML.
 
-**Ordem fixa (cards = menu = seções)**: 01 MTB & trilhas (#midia, filtro) · 02 Cicloviagem · 03 Ciclo Cangalha · 04 A Grande Volta · 05 Eventos & bike parks (#midia, filtro) · 06 Manual da trilha · 07 Viagens & Passeios · 08 Contato (· 09 Apoie). Menu: item "Experiências & Eventos" → `#midia`. Inscrição em viagens é por e-mail (mailto com assunto).
+**Ordem fixa (cards = menu = seções)**: 01 MTB & trilhas (#midia, filtro) · 02 Cicloviagem · 03 Viagens & Passeios · 04 Ciclo Cangalha · 05 A Grande Volta · 06 Eventos & bike parks (#midia, filtro) · 07 Manual da trilha · 08 Contato. Seções: 01 Experiências, 02 Mídia, 03 Cicloviagem, 04 Viagens, 05 Cangalha, 06 Grande Volta, 07 Manual, 08 Contato, 09 Apoie. Menu: item "Experiências & Eventos" → `#midia`. Inscrição em viagens é por e-mail (mailto com assunto).
 
 **Decisions (recent)**:
 
