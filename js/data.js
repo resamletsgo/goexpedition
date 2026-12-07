@@ -102,10 +102,47 @@ const INSTAGRAM_POSTS = {
 //   modelos[].disponivel: false → só aquele modelo fica indisponível
 //   modelos[].esgotados: ['GG'] → tamanhos esgotados (aparecem riscados)
 //   modelos[].prazo: texto do prazo de produção (vazio = "informado na confirmação")
+//   link: { href, texto } (opcional) → link abaixo da descrição
 //   medidas: tabela de medidas em cm (opcional) · medidasObs: observação abaixo da tabela
 //   estampas: [{ id, nome, imagem }] (opcional) → o cliente escolhe a estampa e a foto troca
 //   modelos[].cores: [{ nome, hex }] (opcional) → o cliente escolhe a cor
 // ---------------------------------------------------------------------------
+// Modelos de camisa de ciclismo (Raglan e Race), usados pela Camisa @letsgowithme e pela do Ciclo Cangalha.
+// Cada camisa recebe a sua cópia: dá para mudar preço, prazo ou esgotados de uma sem afetar a outra,
+// ex.: modelosCamisa({ race: { prazo: '20 dias úteis', esgotados: ['6G'] } })
+const modelosCamisa = ({ raglan = {}, race = {} } = {}) => [
+  {
+    id: 'raglan',
+    nome: 'Raglan',
+    preco: 130,
+    prazo: '',
+    disponivel: true,
+    esgotados: [],
+    tamanhos: ['P', 'M', 'G', 'GG', '3G', '4G', '5G'],
+    medidas: [
+      ['A — Comprimento frontal', [51, 52, 54, 57, 58, 60, 61]],
+      ['B — Comprimento posterior', [66, 67, 68, 70, 74, 75, 77]],
+      ['C — Largura do tórax', [47, 48, 50, 52, 53, 58, 60]],
+    ],
+    ...raglan,
+  },
+  {
+    id: 'race',
+    nome: 'Race',
+    preco: 180,
+    prazo: '',
+    disponivel: true,
+    esgotados: [],
+    tamanhos: ['PP', 'P', 'M', 'G', 'GG', '3G', '4G', '5G', '6G'],
+    medidas: [
+      ['A — Comprimento frontal', [45, 45, 47, 48, 51, 51, 52, 53, 54]],
+      ['B — Largura do tórax', [43, 44, 46, 47, 51, 52, 53, 54, 55]],
+      ['C — Comprimento posterior', [54, 56, 57, 59, 60, 61, 62, 63, 64]],
+    ],
+    ...race,
+  },
+]
+
 const PRODUTOS = [
   {
     id: 'camisa-letsgo',
@@ -116,36 +153,18 @@ const PRODUTOS = [
     imagem: { src: 'img/loja/camisa-letsgo.jpg', w: 1181, h: 575, alt: 'Camisa laranja Let’s Go vista de lado, de frente e de costas' },
     sobEncomenda: true,
     disponivel: true,
-    modelos: [
-      {
-        id: 'raglan',
-        nome: 'Raglan',
-        preco: 130,
-        prazo: '',
-        disponivel: true,
-        esgotados: [],
-        tamanhos: ['P', 'M', 'G', 'GG', '3G', '4G', '5G'],
-        medidas: [
-          ['A — Comprimento frontal', [51, 52, 54, 57, 58, 60, 61]],
-          ['B — Comprimento posterior', [66, 67, 68, 70, 74, 75, 77]],
-          ['C — Largura do tórax', [47, 48, 50, 52, 53, 58, 60]],
-        ],
-      },
-      {
-        id: 'race',
-        nome: 'Race',
-        preco: 180,
-        prazo: '',
-        disponivel: true,
-        esgotados: [],
-        tamanhos: ['PP', 'P', 'M', 'G', 'GG', '3G', '4G', '5G', '6G'],
-        medidas: [
-          ['A — Comprimento frontal', [45, 45, 47, 48, 51, 51, 52, 53, 54]],
-          ['B — Largura do tórax', [43, 44, 46, 47, 51, 52, 53, 54, 55]],
-          ['C — Comprimento posterior', [54, 56, 57, 59, 60, 61, 62, 63, 64]],
-        ],
-      },
-    ],
+    modelos: modelosCamisa(),
+  },
+  {
+    id: 'camisa-cangalha',
+    nome: 'Camisa Ciclo Cangalha',
+    categoria: 'Ciclo Cangalha',
+    descricao: 'Camisa de ciclismo do Ciclo Cangalha (Aiuruoca – MG): araucária nas costas, patches da fauna e da casinha do Cangalha na frente, zíper frontal e bolsos traseiros.',
+    link: { href: '#ciclo-cangalha', texto: 'Conheça o Ciclo Cangalha →' },
+    imagem: { src: 'img/loja/camisa-cangalha.jpg', w: 1200, h: 840, alt: 'Camisa do Ciclo Cangalha em lilás, vermelho e bege, vista de frente e de costas com a araucária' },
+    sobEncomenda: true,
+    disponivel: true,
+    modelos: modelosCamisa(),
   },
   {
     id: 'camiseta-letsgo',
