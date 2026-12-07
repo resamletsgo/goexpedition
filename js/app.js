@@ -671,7 +671,7 @@ function cardProduto(p) {
   const tags = [p.categoria && `<span>${escapeHtml(p.categoria)}</span>`, p.sobEncomenda && '<span>Sob encomenda</span>', !on && '<span class="off">Indisponível</span>']
     .filter(Boolean)
     .join('')
-  return `<article class="produto${on ? '' : ' is-off'}" data-produto="${p.id}">
+  return `<article class="produto${on ? '' : ' is-off'}" id="produto-${p.id}" data-produto="${p.id}">
     <a class="produto-foto" href="${p.imagem.src}" target="_blank" rel="noopener" aria-label="Ver foto ampliada: ${escapeHtml(p.nome)}">
       <img src="${p.imagem.src}" alt="${escapeHtml(p.imagem.alt)}" width="${p.imagem.w}" height="${p.imagem.h}" loading="lazy" data-foto />
     </a>
@@ -680,6 +680,7 @@ function cardProduto(p) {
       <h3>${escapeHtml(p.nome)}</h3>
       <p class="produto-preco" data-preco></p>
       <p class="produto-desc">${escapeHtml(p.descricao)}</p>
+      ${p.link ? `<p><a class="produto-link" href="${p.link.href}">${escapeHtml(p.link.texto)}</a></p>` : ''}
       ${p.aviso ? `<p class="produto-aviso">${escapeHtml(p.aviso)}</p>` : ''}
       ${estampas}
       <fieldset class="produto-op"><legend>Modelo</legend><div class="chips">${modelos}</div></fieldset>
@@ -787,6 +788,7 @@ function initProduto(card) {
   }
 
   card.addEventListener('change', (e) => {
+    if (e.target.name === `${p.id}-modelo` || e.target.name === `${p.id}-estampa`) msg()
     if (e.target.name === `${p.id}-modelo`) atualizar()
     if (e.target.name === `${p.id}-estampa`) trocaFoto()
     if (e.target.name === `${p.id}-cor`) {
@@ -941,6 +943,9 @@ pedidoForm.addEventListener('submit', async (e) => {
 if (lojaGrid) {
   lojaGrid.innerHTML = PRODUTOS.map(cardProduto).join('')
   $$('.produto', lojaGrid).forEach(initProduto)
+  // Link direto para um produto (ex.: #produto-camisa-cangalha): o card só existe depois do render
+  const alvo = location.hash.startsWith('#produto-') && document.getElementById(location.hash.slice(1))
+  if (alvo) scrollToSection(alvo)
 }
 atualizarContador()
 

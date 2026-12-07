@@ -952,3 +952,27 @@ a.trail-marker:hover, a.trail-marker:focus-visible { translate: 0 -3px; box-shad
 .swatch input:focus-visible + span { outline: 3px solid var(--sun); }
 .swatch input:disabled + span { opacity: .35; cursor: not-allowed; }
 .produto-op legend span[data-cor-nome] { text-transform: none; letter-spacing: 0; font-weight: 600; color: var(--terra); }
+
+/* Link do produto (ex.: "Conheça o Ciclo Cangalha") e chamada da camisa na seção do Cangalha */
+.produto-link { font-weight: 700; color: var(--terra); text-decoration: none; border-bottom: 2px solid currentColor; }
+.produto-link:hover { color: var(--ink); }
+.produto { scroll-margin-top: 1rem; }
+
+.cangalha-loja {
+  display: grid; grid-template-columns: 140px 1fr auto; align-items: center; gap: 1.2rem 1.5rem;
+  margin: 2.5rem 0 0; padding: 1rem 1.5rem 1rem 1rem; border-radius: var(--radius);
+  background: var(--ink); color: var(--paper); text-decoration: none;
+  transition: transform .3s var(--ease), box-shadow .3s;
+}
+.cangalha-loja:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(29, 33, 28, .25); }
+.cangalha-loja img { width: 140px; height: 98px; object-fit: cover; border-radius: 10px; background: #e9e9e9; }
+.cangalha-loja-texto { display: grid; gap: .25rem; }
+.cangalha-loja-texto small { font-family: var(--f-display); font-weight: 800; text-transform: uppercase; letter-spacing: .14em; font-size: .78rem; color: var(--sun); }
+.cangalha-loja-texto strong { font-size: 1.15rem; line-height: 1.3; }
+.cangalha-loja-texto span { color: rgba(239, 231, 214, .75); font-size: .92rem; }
+.cangalha-loja .btn { flex: none; }
+@media (max-width: 700px) {
+  .cangalha-loja { grid-template-columns: 96px 1fr; padding: 1rem; }
+  .cangalha-loja img { width: 96px; height: 68px; }
+  .cangalha-loja .btn { grid-column: 1 / -1; justify-content: center; }
+}
