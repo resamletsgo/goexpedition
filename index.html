@@ -35,6 +35,7 @@
       <a href="#ciclo-cangalha">Ciclo Cangalha</a>
       <a href="#grande-volta">A Grande Volta</a>
       <a href="#manual">Manual da trilha</a>
+      <a href="#loja">Loja</a>
       <a class="nav-cta" href="#contato">Contato</a>
     </nav>
     <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="nav" aria-label="Abrir menu">
@@ -832,10 +833,32 @@
       <blockquote class="reveal">O mountain bike entrou nas Olimpíadas em Atlanta — <em>menos de 20 anos depois de nascer numa trilha.</em></blockquote>
     </aside>
 
+    <!-- ============ LOJA (pedido por e-mail via FormSubmit; catálogo em js/data.js → PRODUTOS) ============ -->
+    <section class="section loja" id="loja">
+      <header class="section-head">
+        <p class="kicker reveal">08 — Loja</p>
+        <h2 class="reveal">Vista a <em>Let's Go.</em></h2>
+        <p class="section-lead reveal">Artigos Let's Go e outros achados pro pedal. Escolha, envie o pedido e eu confirmo tudo com você por e-mail.</p>
+      </header>
+
+      <ol class="loja-passos reveal" aria-label="Como funciona">
+        <li><b>1</b><span><strong>Escolha</strong> modelo, tamanho e quantidade e coloque na sacola.</span></li>
+        <li><b>2</b><span><strong>Envie o pedido</strong>: ele chega no meu e-mail e você recebe uma cópia.</span></li>
+        <li><b>3</b><span><strong>Pague via PIX</strong>: reviso o pedido, combino o frete e te mando os dados do PIX.</span></li>
+      </ol>
+
+      <div class="loja-grid" id="lojaGrid" aria-live="polite"></div>
+
+      <div class="loja-rodape">
+        <button class="btn btn-ink" type="button" data-abrir-sacola><span>Ver sacola (<span data-sacola-qtd>0</span>) →</span></button>
+        <p>Produtos sob encomenda · frete a combinar por e-mail · pagamento via PIX após a confirmação.</p>
+      </div>
+    </section>
+
     <!-- ============ CONTATO ============ -->
     <section class="section contato" id="contato">
       <div class="contato-inner">
-        <p class="kicker reveal">08 — Contato</p>
+        <p class="kicker reveal">09 — Contato</p>
         <h2 class="reveal">Bora pedalar <em>junto?</em></h2>
         <p class="section-lead reveal">Parcerias, roteiros, convites para eventos ou só uma dica de trilha — manda mensagem.</p>
         <a class="contato-mail reveal" href="mailto:contato@letsgoexpedition.com.br">
@@ -855,7 +878,7 @@
     <!-- ============ APOIE ============ -->
     <section class="section apoie" id="apoie">
       <div class="apoie-inner">
-        <p class="kicker reveal">09 — Apoie</p>
+        <p class="kicker reveal">10 — Apoie</p>
         <h2 class="reveal">Apoie o <em>Let's Go.</em></h2>
         <p class="section-lead reveal">Cada apoio ajuda a manter o canal e o site no ar e a levar a câmera para novas trilhas, cicloviagens e eventos.</p>
         <div class="apoie-grid reveal">
@@ -912,6 +935,47 @@
       </div>
     </form>
   </dialog>
+
+  <!-- ============ SACOLA / PEDIDO DA LOJA (envio via FormSubmit → contato@, cópia ao comprador) ============ -->
+  <dialog class="interesse sacola" id="sacola" aria-labelledby="sacolaTitulo">
+    <form class="interesse-form" id="pedidoForm" novalidate>
+      <button class="interesse-fechar" type="button" data-fechar aria-label="Fechar">×</button>
+      <p class="kicker">Loja Let's Go</p>
+      <h3 id="sacolaTitulo">Sua sacola</h3>
+
+      <div id="sacolaItens"></div>
+
+      <div class="sacola-checkout" id="sacolaCheckout">
+        <p class="interesse-lead">Preencha seus dados para enviar o pedido. Eu reviso, combino o frete e te mando os dados do PIX por e-mail.</p>
+        <input type="text" name="_honey" class="interesse-honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <div class="interesse-grid">
+          <label class="span-2">Nome completo<input name="nome" required autocomplete="name" /></label>
+          <label>E-mail<input name="email" type="email" required autocomplete="email" /></label>
+          <label>Telefone / WhatsApp<input name="telefone" type="tel" required autocomplete="tel" inputmode="tel" placeholder="(21) 99999-9999" /></label>
+          <label>CEP<input name="cep" required autocomplete="postal-code" inputmode="numeric" placeholder="00000-000" /></label>
+          <label>Cidade / Estado<input name="cidade" required autocomplete="address-level2" placeholder="Rio de Janeiro / RJ" /></label>
+          <label class="span-2">Endereço (rua, número e complemento)<input name="endereco" required autocomplete="street-address" /></label>
+          <label class="span-2">Bairro<input name="bairro" required autocomplete="address-level3" /></label>
+          <label class="span-2">Observação <small>(opcional)</small><textarea name="observacao" rows="2" placeholder="Algum detalhe sobre o pedido ou a entrega?"></textarea></label>
+          <label class="check span-2">
+            <input type="checkbox" name="consentimento" value="Sim" required />
+            <span>Autorizo a Let's Go a usar meus dados para processar este pedido e entrar em contato sobre ele, conforme a LGPD (Lei 13.709/2018). Os dados não serão compartilhados com terceiros, exceto o necessário para o envio, e posso pedir a exclusão a qualquer momento pelo e-mail contato@letsgoexpedition.com.br.</span>
+          </label>
+        </div>
+      </div>
+
+      <p class="interesse-status" id="pedidoStatus" role="status" aria-live="polite"></p>
+      <div class="interesse-acoes">
+        <button class="btn btn-ink" type="submit" id="pedidoEnviar">Enviar pedido →</button>
+        <button class="btn btn-outline-ink" type="button" data-fechar>Continuar comprando</button>
+      </div>
+    </form>
+  </dialog>
+
+  <button class="sacola-fab" id="sacolaFab" type="button" data-abrir-sacola aria-label="Abrir sacola" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M5 8h14l-1.2 12H6.2L5 8Zm4 0V6a3 3 0 0 1 6 0v2"/></svg>
+    <span>Sacola</span><b data-sacola-qtd>0</b>
+  </button>
 
   <a class="wa-fab" id="waFab" href="https://chat.whatsapp.com/J3KCg7MgT5kL88AzjU1t16" target="_blank" rel="noopener" aria-label="Entrar no grupo Let's Go Expedition no WhatsApp">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.57.94.95-3.48-.22-.36a9.43 9.43 0 0 1-1.45-5.02c0-5.21 4.24-9.45 9.46-9.45 2.52 0 4.9.99 6.68 2.77a9.4 9.4 0 0 1 2.77 6.69c0 5.21-4.24 9.45-9.45 9.45zm8.04-17.49A11.3 11.3 0 0 0 12.04.67C5.78.67.68 5.77.68 12.04c0 2 .52 3.96 1.52 5.68L.59 23.33l5.75-1.51a11.35 11.35 0 0 0 5.7 1.45h.01c6.26 0 11.36-5.1 11.36-11.37 0-3.04-1.18-5.89-3.32-8.04z"/></svg>

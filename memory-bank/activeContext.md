@@ -1,6 +1,6 @@
 # Active context
 
-**Current focus**: Reordenação de Experiências/menu/seções + nova seção `#viagens` (Viagens & Passeios).
+**Current focus**: Loja (`#loja`, 08) — catálogo em `js/data.js` (`PRODUTOS`), sacola + pedido por e-mail (2026-12-07).
 
 **In progress**:
 
