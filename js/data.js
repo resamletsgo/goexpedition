@@ -77,6 +77,11 @@ const INSTAGRAM_PROFILES = [
     bio: 'Bike, viagem, tecnologia e vídeos. Bastidores dos pedais, stories das rotas e o que rola entre um vídeo e outro.',
   },
   {
+    handle: 'letsgoexpedition',
+    name: "Let's Expedition",
+    bio: 'Expedições, cicloviagens, 4x4 e viagens pelo Brasil.',
+  },
+  {
     handle: 'ciclocangalha',
     name: 'Ciclo Cangalha',
     bio: 'Cicloturismo, natureza, cultura local e impacto social no Cangalha, em Aiuruoca (MG).',
@@ -92,6 +97,7 @@ const INSTAGRAM_PROFILES = [
 // Ex.: 'https://www.instagram.com/p/XXXXXXXXXXX/'
 const INSTAGRAM_POSTS = {
   letsgowithmebr: [],
+  letsgoexpedition: [],
   ciclocangalha: [],
   agrandevolta: [],
 }
