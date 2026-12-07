@@ -105,7 +105,7 @@ const INSTAGRAM_POSTS = {
 //   link: { href, texto } (opcional) → link abaixo da descrição
 //   medidas: tabela de medidas em cm (opcional) · medidasObs: observação abaixo da tabela
 //   estampas: [{ id, nome, imagem }] (opcional) → o cliente escolhe a estampa e a foto troca
-//   modelos[].cores: [{ nome, hex }] (opcional) → o cliente escolhe a cor
+//   modelos[].cores: [{ nome, hex, imagem? }] (opcional) → o cliente escolhe a cor (com imagem, a foto troca)
 // ---------------------------------------------------------------------------
 // Modelos de camisa de ciclismo (Raglan e Race), usados pela Camisa @letsgowithme e pela do Ciclo Cangalha.
 // Cada camisa recebe a sua cópia: dá para mudar preço, prazo ou esgotados de uma sem afetar a outra,
@@ -114,7 +114,7 @@ const modelosCamisa = ({ raglan = {}, race = {} } = {}) => [
   {
     id: 'raglan',
     nome: 'Raglan',
-    preco: 130,
+    preco: 150,
     prazo: '',
     disponivel: true,
     esgotados: [],
@@ -165,6 +165,38 @@ const PRODUTOS = [
     sobEncomenda: true,
     disponivel: true,
     modelos: modelosCamisa(),
+  },
+  {
+    id: 'camisa-grande-volta',
+    nome: 'Camisa Grande Volta',
+    categoria: 'A Grande Volta',
+    descricao: 'Camiseta manga curta da Grande Volta (Niterói – RJ): mapa das trilhas com curvas de nível nas costas, logo na frente e “Let’s Go” na barra. Tecido dry com proteção UV. Todo o lucro vai para a manutenção das trilhas da Grande Volta.',
+    link: { href: '#grande-volta', texto: 'Conheça A Grande Volta →' },
+    imagem: { src: 'img/loja/camisa-grande-volta.jpg', w: 730, h: 1095, alt: 'Camisa da Grande Volta laranja em destaque, de frente e de costas com o mapa das trilhas; abaixo, as versões azul e preta' },
+    medidasObs: 'A = largura do tórax · B = comprimento. Na dúvida entre dois tamanhos, escolha o maior.',
+    sobEncomenda: true,
+    disponivel: true,
+    modelos: [
+      {
+        id: 'manga-curta',
+        nome: 'Manga curta',
+        preco: 150,
+        prazo: '',
+        disponivel: true,
+        esgotados: [],
+        tamanhos: ['P', 'M', 'G', '2G', '3G', '4G', '5G'],
+        medidas: [
+          ['A — Largura do tórax', [53.5, 57, 60, 63, 67, 70, 74]],
+          ['B — Comprimento', [74.5, 76.5, 77.5, 79.5, 81, 82, 84.5]],
+        ],
+        cores: [
+          { nome: 'Laranja', hex: '#f4511e', imagem: { src: 'img/loja/camisa-grande-volta-laranja.jpg', w: 730, h: 730, alt: 'Camisa Grande Volta laranja, frente e costas com o mapa das trilhas em preto' } },
+          { nome: 'Preta', hex: '#1b1b1b', imagem: { src: 'img/loja/camisa-grande-volta-preta.jpg', w: 730, h: 730, alt: 'Camisa Grande Volta preta, frente e costas com o mapa das trilhas em branco' } },
+          { nome: 'Azul', hex: '#1fb3cf', imagem: { src: 'img/loja/camisa-grande-volta-azul.jpg', w: 730, h: 730, alt: 'Camisa Grande Volta azul, frente e costas com o mapa das trilhas em branco' } },
+          { nome: 'Branca', hex: '#ffffff' },
+        ],
+      },
+    ],
   },
   {
     id: 'camiseta-letsgo',
