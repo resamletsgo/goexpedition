@@ -95,3 +95,119 @@ const INSTAGRAM_POSTS = {
   ciclocangalha: [],
   agrandevolta: [],
 }
+
+// ---------------------------------------------------------------------------
+// LOJA — catálogo. Para adicionar um produto, copie um bloco de PRODUTOS.
+//   disponivel: false  → produto aparece como "Indisponível" com botão "Avise-me"
+//   modelos[].disponivel: false → só aquele modelo fica indisponível
+//   modelos[].esgotados: ['GG'] → tamanhos esgotados (aparecem riscados)
+//   modelos[].prazo: texto do prazo de produção (vazio = "informado na confirmação")
+//   medidas: tabela de medidas em cm (opcional) · medidasObs: observação abaixo da tabela
+//   estampas: [{ id, nome, imagem }] (opcional) → o cliente escolhe a estampa e a foto troca
+//   modelos[].cores: [{ nome, hex }] (opcional) → o cliente escolhe a cor
+// ---------------------------------------------------------------------------
+const PRODUTOS = [
+  {
+    id: 'camisa-letsgo',
+    nome: 'Camisa @letsgowithme',
+    categoria: "Let's Go",
+    descricao: 'Camisa de ciclismo laranja com estampa de curvas de nível, zíper frontal e “Let’s Go” nas mangas e nas costas.',
+    aviso: '* Vai com os patrocinadores atualizados.',
+    imagem: { src: 'img/loja/camisa-letsgo.jpg', w: 1181, h: 575, alt: 'Camisa laranja Let’s Go vista de lado, de frente e de costas' },
+    sobEncomenda: true,
+    disponivel: true,
+    modelos: [
+      {
+        id: 'raglan',
+        nome: 'Raglan',
+        preco: 130,
+        prazo: '',
+        disponivel: true,
+        esgotados: [],
+        tamanhos: ['P', 'M', 'G', 'GG', '3G', '4G', '5G'],
+        medidas: [
+          ['A — Comprimento frontal', [51, 52, 54, 57, 58, 60, 61]],
+          ['B — Comprimento posterior', [66, 67, 68, 70, 74, 75, 77]],
+          ['C — Largura do tórax', [47, 48, 50, 52, 53, 58, 60]],
+        ],
+      },
+      {
+        id: 'race',
+        nome: 'Race',
+        preco: 180,
+        prazo: '',
+        disponivel: true,
+        esgotados: [],
+        tamanhos: ['PP', 'P', 'M', 'G', 'GG', '3G', '4G', '5G', '6G'],
+        medidas: [
+          ['A — Comprimento frontal', [45, 45, 47, 48, 51, 51, 52, 53, 54]],
+          ['B — Largura do tórax', [43, 44, 46, 47, 51, 52, 53, 54, 55]],
+          ['C — Comprimento posterior', [54, 56, 57, 59, 60, 61, 62, 63, 64]],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'camiseta-letsgo',
+    nome: "Camiseta Let's Go",
+    categoria: "Let's Go",
+    descricao: 'Camiseta de malha premium, manga curta, com estampa Let’s Go. Escolha a estampa, o modelo (masculina ou feminina), a cor e o tamanho.',
+    aviso: '* Fotos ilustrativas: a estampa vai na cor de camiseta que você escolher. Desconto progressivo: o valor pode baixar dependendo do total do pedido.',
+    imagem: { src: 'img/loja/camiseta-estampa-1.jpg', w: 600, h: 600, alt: 'Camiseta preta com a estampa Let’s Go' },
+    estampas: [
+      { id: 'e1', nome: '1 · Código de barras', imagem: { src: 'img/loja/camiseta-estampa-1.jpg', w: 600, h: 600, alt: 'Estampa 1: Let’s Go em código de barras, “Solta o freio e confia na bike”' } },
+      { id: 'e2', nome: '2 · Solta o freio', imagem: { src: 'img/loja/camiseta-estampa-2.jpg', w: 600, h: 600, alt: 'Estampa 2: Let’s Go com bicicleta no T, “Solta o freio e confia na bike”' } },
+      { id: 'e3', nome: '3 · Terapia', imagem: { src: 'img/loja/camiseta-estampa-3.jpg', w: 600, h: 600, alt: 'Estampa 3: “O ciclismo é a terapia, a bicicleta é a psicóloga, o percurso é a cura”' } },
+      { id: 'e4', nome: '4 · Mountain + Bike', imagem: { src: 'img/loja/camiseta-estampa-4.jpg', w: 600, h: 600, alt: 'Estampa 4: Let’s Go Mountain + Bike, com QR code' } },
+    ],
+    medidasObs: 'Pode haver variação de até 3 cm nas medidas. Compare com uma camiseta que você já tem e, na dúvida entre dois tamanhos, escolha o maior.',
+    sobEncomenda: true,
+    disponivel: true,
+    modelos: [
+      {
+        id: 'masculina',
+        nome: 'Masculina',
+        preco: 150,
+        prazo: '',
+        disponivel: true,
+        esgotados: [],
+        tamanhos: ['P', 'M', 'G', 'GG', 'XGG'],
+        medidas: [
+          ['Largura', [50, 52, 54, 57, 60]],
+          ['Comprimento', [70, 72, 74, 77, 80]],
+        ],
+        cores: [
+          { nome: 'Preto', hex: '#1b1b1b' }, { nome: 'Branco', hex: '#ffffff' }, { nome: 'Azul Marinho', hex: '#1f2a44' },
+          { nome: 'Cinza Chumbo', hex: '#4a4d50' }, { nome: 'Cinza Mescla', hex: '#a7a9ac' }, { nome: 'Rosa Bebê', hex: '#f4cfe0' },
+          { nome: 'Verde Musgo', hex: '#24432f' }, { nome: 'Bordô', hex: '#7d1424' }, { nome: 'Vermelho', hex: '#d11f2f' },
+          { nome: 'Azul Royal', hex: '#1f6fd1' }, { nome: 'Rosa Pink', hex: '#e0287f' }, { nome: 'Laranja', hex: '#f26a2e' },
+          { nome: 'Verde Bandeira', hex: '#138a3a' }, { nome: 'Amarelo Bebê', hex: '#f3eec1' }, { nome: 'Amarelo Canário', hex: '#f2dd1f' },
+          { nome: 'Roxo', hex: '#5b2a86' }, { nome: 'Off White', hex: '#f1efe6' }, { nome: 'Verde Oliva', hex: '#8a8a45' },
+          { nome: 'Caramelo', hex: '#c39363' },
+        ],
+      },
+      {
+        id: 'feminina',
+        nome: 'Feminina',
+        preco: 150,
+        prazo: '',
+        disponivel: true,
+        esgotados: [],
+        tamanhos: ['P', 'M', 'G', 'GG'],
+        medidas: [
+          ['Largura', [40, 42, 44, 46]],
+          ['Comprimento', [66, 67, 69, 70]],
+        ],
+        cores: [
+          { nome: 'Preto', hex: '#1b1b1b' }, { nome: 'Branco', hex: '#ffffff' }, { nome: 'Azul Marinho', hex: '#1f2a44' },
+          { nome: 'Rosa Bebê', hex: '#f4cfe0' }, { nome: 'Cinza Chumbo', hex: '#4a4d50' }, { nome: 'Cinza Mescla', hex: '#a7a9ac' },
+          { nome: 'Bordô', hex: '#7d1424' }, { nome: 'Rosa Pink', hex: '#e0287f' }, { nome: 'Laranja', hex: '#f26a2e' },
+          { nome: 'Verde Musgo', hex: '#24432f' }, { nome: 'Roxo', hex: '#5b2a86' }, { nome: 'Caramelo', hex: '#c39363' },
+          { nome: 'Verde Oliva', hex: '#8a8a45' }, { nome: 'Off White', hex: '#f1efe6' }, { nome: 'Amarelo Bebê', hex: '#f3eec1' },
+          { nome: 'Amarelo Canário', hex: '#f2dd1f' }, { nome: 'Azul Royal', hex: '#1f6fd1' }, { nome: 'Verde Bandeira', hex: '#138a3a' },
+          { nome: 'Vermelho', hex: '#d11f2f' },
+        ],
+      },
+    ],
+  },
+]

@@ -554,9 +554,22 @@ interesseForm.addEventListener('submit', async (e) => {
   if (comentario) payload['Comentário'] = comentario
   const btn = f.querySelector('[type="submit"]')
   btn.disabled = true
-  setStatus('Enviando…')
+  try {
+    await enviarFormSubmit(payload, setStatus)
+    setStatus(`<strong>Recebido, ${escapeHtml(d.nome.split(' ')[0])}!</strong> Em breve entro em contato sobre ${escapeHtml(d.assunto)}. 🤙`, 'ok')
+    f.reset()
+  } catch {
+    setStatus(`Não consegui enviar agora. <a href="${mailtoDe(payload)}">Enviar pelo seu e-mail →</a>`, 'erro')
+  } finally {
+    btn.disabled = false
+  }
+})
+
+// Envia um payload ao FormSubmit (lança erro se falhar). Usado pelo interesse e pela loja.
+async function enviarFormSubmit(payload, status) {
+  status('Enviando…')
   // FormSubmit às vezes demora: avisa após 4s e desiste após 25s (cai no mailto)
-  const aviso = setTimeout(() => setStatus('Enviando… o servidor está um pouco lento, só mais alguns segundos.'), 4000)
+  const aviso = setTimeout(() => status('Enviando… o servidor está um pouco lento, só mais alguns segundos.'), 4000)
   const ctrl = new AbortController()
   const limite = setTimeout(() => ctrl.abort(), 25000)
   try {
@@ -571,20 +584,364 @@ interesseForm.addEventListener('submit', async (e) => {
     })
     const out = await res.json().catch(() => ({}))
     if (!res.ok || String(out.success) !== 'true') throw new Error(out.message || res.status)
-    setStatus(`<strong>Recebido, ${escapeHtml(d.nome.split(' ')[0])}!</strong> Em breve entro em contato sobre ${escapeHtml(d.assunto)}. 🤙`, 'ok')
-    f.reset()
-  } catch {
-    const body = Object.entries(payload)
-      .filter(([k]) => !k.startsWith('_'))
-      .map(([k, v]) => `${k}: ${v}`)
-      .join('\n')
-    const mailto = `mailto:${INTERESSE_EMAIL}?subject=${encodeURIComponent(payload._subject)}&body=${encodeURIComponent(body)}`
-    setStatus(`Não consegui enviar agora. <a href="${mailto}">Enviar pelo seu e-mail →</a>`, 'erro')
   } finally {
     clearTimeout(aviso)
     clearTimeout(limite)
+  }
+}
+// Plano B quando o FormSubmit falha: abre o e-mail do visitante já preenchido
+function mailtoDe(payload) {
+  const body = Object.entries(payload)
+    .filter(([k]) => !k.startsWith('_'))
+    .map(([k, v]) => `${k}: ${v}`)
+    .join('\n')
+  return `mailto:${INTERESSE_EMAIL}?subject=${encodeURIComponent(payload._subject)}&body=${encodeURIComponent(body)}`
+}
+
+/* ---------------- Loja (catálogo em js/data.js → PRODUTOS; pedido por e-mail) ---------------- */
+// Sem pagamento no site: o pedido vai por e-mail (FormSubmit) com cópia ao comprador (_autoresponse);
+// depois a Let's Go revisa, combina o frete e envia os dados do PIX.
+const BRL = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' })
+const SACOLA_KEY = 'letsgo-sacola'
+const MAX_QTD = 20
+const lojaGrid = $('#lojaGrid')
+const sacolaDlg = $('#sacola')
+const pedidoForm = $('#pedidoForm')
+const pedidoStatus = $('#pedidoStatus')
+const setPedidoStatus = (html, kind = '') => {
+  pedidoStatus.innerHTML = html
+  pedidoStatus.dataset.kind = kind
+}
+const limitaQtd = (n) => Math.min(MAX_QTD, Math.max(1, Math.round(Number(n)) || 1))
+const acharItem = (pid, mid) => {
+  const p = PRODUTOS.find((x) => x.id === pid)
+  const m = p?.modelos.find((x) => x.id === mid)
+  return p && m ? { p, m } : null
+}
+const modeloAtivo = (p, m) => p.disponivel !== false && m.disponivel !== false
+const vendavel = (p, m, t, e, c) =>
+  modeloAtivo(p, m) &&
+  m.tamanhos.includes(t) &&
+  !(m.esgotados || []).includes(t) &&
+  (!p.estampas || p.estampas.some((x) => x.id === e)) &&
+  (!m.cores || m.cores.some((x) => x.nome === c))
+const estampaDe = (p, e) => p.estampas?.find((x) => x.id === e)
+const fotoDe = (p, e) => estampaDe(p, e)?.imagem || p.imagem
+// "Masculina · Estampa 2 · Preto · Tam. M"
+const descreveItem = (p, m, i) =>
+  [p.modelos.length > 1 && m.nome, estampaDe(p, i.e) && `Estampa ${estampaDe(p, i.e).nome}`, i.c, `Tam. ${i.t}`].filter(Boolean).join(' · ')
+
+// Sacola salva no navegador; descarta itens que saíram do catálogo ou ficaram indisponíveis
+let sacola = []
+try {
+  sacola = JSON.parse(localStorage.getItem(SACOLA_KEY)) || []
+} catch {}
+sacola = Array.isArray(sacola)
+  ? sacola.filter((i) => {
+      const r = acharItem(i.p, i.m)
+      return r && vendavel(r.p, r.m, i.t, i.e, i.c) && i.q > 0
+    })
+  : []
+const qtdSacola = () => sacola.reduce((s, i) => s + i.q, 0)
+function atualizarContador() {
+  const n = qtdSacola()
+  $$('[data-sacola-qtd]').forEach((el) => (el.textContent = n))
+  $('#sacolaFab').hidden = n === 0
+}
+function salvarSacola() {
+  try {
+    localStorage.setItem(SACOLA_KEY, JSON.stringify(sacola))
+  } catch {}
+  atualizarContador()
+}
+
+function cardProduto(p) {
+  const on = p.disponivel !== false
+  const modelos = p.modelos
+    .map(
+      (m, i) => `<label class="chip"><input type="radio" name="${p.id}-modelo" value="${m.id}"${i === 0 ? ' checked' : ''}${on ? '' : ' disabled'} />
+        <span>${escapeHtml(m.nome)} · ${BRL.format(m.preco)}${m.disponivel === false ? ' <small>(indisponível)</small>' : ''}</span></label>`,
+    )
+    .join('')
+  const estampas = p.estampas
+    ? `<fieldset class="produto-op"><legend>Estampa</legend><div class="chips">${p.estampas
+        .map((x, i) => `<label class="chip"><input type="radio" name="${p.id}-estampa" value="${x.id}"${i === 0 ? ' checked' : ''}${on ? '' : ' disabled'} /><span>${escapeHtml(x.nome)}</span></label>`)
+        .join('')}</div></fieldset>`
+    : ''
+  const tags = [p.categoria && `<span>${escapeHtml(p.categoria)}</span>`, p.sobEncomenda && '<span>Sob encomenda</span>', !on && '<span class="off">Indisponível</span>']
+    .filter(Boolean)
+    .join('')
+  return `<article class="produto${on ? '' : ' is-off'}" data-produto="${p.id}">
+    <a class="produto-foto" href="${p.imagem.src}" target="_blank" rel="noopener" aria-label="Ver foto ampliada: ${escapeHtml(p.nome)}">
+      <img src="${p.imagem.src}" alt="${escapeHtml(p.imagem.alt)}" width="${p.imagem.w}" height="${p.imagem.h}" loading="lazy" data-foto />
+    </a>
+    <div class="produto-info">
+      <p class="produto-tags">${tags}</p>
+      <h3>${escapeHtml(p.nome)}</h3>
+      <p class="produto-preco" data-preco></p>
+      <p class="produto-desc">${escapeHtml(p.descricao)}</p>
+      ${p.aviso ? `<p class="produto-aviso">${escapeHtml(p.aviso)}</p>` : ''}
+      ${estampas}
+      <fieldset class="produto-op"><legend>Modelo</legend><div class="chips">${modelos}</div></fieldset>
+      <fieldset class="produto-op" data-cores-wrap hidden><legend>Cor: <span data-cor-nome>escolha</span></legend><div class="chips chips-cor" data-cores></div></fieldset>
+      <fieldset class="produto-op"><legend>Tamanho</legend><div class="chips" data-tamanhos></div></fieldset>
+      <div class="produto-op">
+        <span class="produto-op-rotulo">Quantidade</span>
+        <div class="stepper">
+          <button type="button" data-passo="-1" aria-label="Diminuir quantidade">−</button>
+          <input type="number" min="1" max="${MAX_QTD}" value="1" inputmode="numeric" aria-label="Quantidade" data-qtd />
+          <button type="button" data-passo="1" aria-label="Aumentar quantidade">+</button>
+        </div>
+      </div>
+      <p class="produto-prazo" data-prazo></p>
+      <div class="produto-acao" data-acao></div>
+      <p class="produto-msg" data-msg role="status" aria-live="polite"></p>
+      <details class="produto-medidas" data-medidas></details>
+    </div>
+  </article>`
+}
+
+function initProduto(card) {
+  const p = PRODUTOS.find((x) => x.id === card.dataset.produto)
+  const el = (sel) => card.querySelector(sel)
+  const modelo = () => p.modelos.find((m) => m.id === el(`input[name="${p.id}-modelo"]:checked`)?.value) || p.modelos[0]
+  const tamanho = () => el(`input[name="${p.id}-tam"]:checked`)?.value
+  const estampa = () => el(`input[name="${p.id}-estampa"]:checked`)?.value
+  const cor = () => el(`input[name="${p.id}-cor"]:checked`)?.value
+  function trocaFoto() {
+    const f = fotoDe(p, estampa())
+    const img = el('[data-foto]')
+    Object.assign(img, { src: f.src, alt: f.alt, width: f.w, height: f.h })
+    el('.produto-foto').href = f.src
+  }
+  const msg = (html = '', kind = '') => {
+    el('[data-msg]').innerHTML = html
+    el('[data-msg]').dataset.kind = kind
+  }
+
+  function atualizar() {
+    const m = modelo()
+    const on = modeloAtivo(p, m)
+    const esg = m.esgotados || []
+    const atual = tamanho()
+    el('[data-preco]').textContent = BRL.format(m.preco)
+    const corAtual = cor()
+    const coresWrap = el('[data-cores-wrap]')
+    coresWrap.hidden = !m.cores
+    if (m.cores) {
+      el('[data-cores]').innerHTML = m.cores
+        .map(
+          (c) => `<label class="swatch" title="${escapeHtml(c.nome)}"><input type="radio" name="${p.id}-cor" value="${escapeHtml(c.nome)}"${c.nome === corAtual ? ' checked' : ''}${on ? '' : ' disabled'} />
+            <span style="--cor:${c.hex}"><span class="sr-only">${escapeHtml(c.nome)}</span></span></label>`,
+        )
+        .join('')
+      el('[data-cor-nome]').textContent = m.cores.some((c) => c.nome === corAtual) ? corAtual : 'escolha'
+    }
+    el('[data-tamanhos]').innerHTML = m.tamanhos
+      .map((t) => {
+        const fora = esg.includes(t)
+        return `<label class="chip chip-tam${fora ? ' is-esgotado' : ''}"><input type="radio" name="${p.id}-tam" value="${t}"${fora || !on ? ' disabled' : ''}${t === atual && !fora ? ' checked' : ''} />
+          <span>${t}${fora ? '<small class="sr-only"> (esgotado)</small>' : ''}</span></label>`
+      })
+      .join('')
+    $$('[data-passo], [data-qtd]', card).forEach((c) => (c.disabled = !on))
+    el('[data-prazo]').textContent = p.sobEncomenda ? `Sob encomenda · prazo de produção: ${m.prazo || 'informado na confirmação do pedido'}` : m.prazo ? `Prazo: ${m.prazo}` : ''
+    const assunto = escapeHtml(`Loja: ${p.nome}${p.modelos.length > 1 ? ` (${m.nome})` : ''}`)
+    el('[data-acao]').innerHTML = on
+      ? '<button class="btn btn-terra" type="button" data-adicionar>Adicionar à sacola</button>'
+      : `<button class="btn btn-outline-ink" type="button" data-interesse="${assunto}" data-lead="Este item está indisponível no momento. Deixe seus dados e eu te aviso quando chegar.">Avise-me quando chegar →</button>`
+    const tabela = el('[data-medidas]')
+    tabela.hidden = !m.medidas
+    if (m.medidas)
+      tabela.innerHTML = `<summary>Tabela de medidas · ${escapeHtml(m.nome)}</summary>
+        <div class="tabela-wrap"><table>
+          <thead><tr><th scope="col">Medida (cm)</th>${m.tamanhos.map((t) => `<th scope="col">${t}</th>`).join('')}</tr></thead>
+          <tbody>${m.medidas.map(([nome, vals]) => `<tr><th scope="row">${escapeHtml(nome)}</th>${vals.map((v) => `<td>${v}</td>`).join('')}</tr>`).join('')}</tbody>
+        </table></div>
+        <p class="tabela-obs">${escapeHtml(p.medidasObs || 'As medidas podem variar até 0,5 cm, para mais ou para menos, por causa do fechamento manual das peças.')}</p>`
+  }
+
+  function adicionar() {
+    const m = modelo()
+    const t = tamanho()
+    if (!t) {
+      msg('Escolha o tamanho.', 'erro')
+      el(`input[name="${p.id}-tam"]:not(:disabled)`)?.focus()
+      return
+    }
+    const c = cor()
+    if (m.cores && !c) {
+      msg('Escolha a cor.', 'erro')
+      el(`input[name="${p.id}-cor"]:not(:disabled)`)?.focus()
+      return
+    }
+    const e = estampa()
+    const qtd = el('[data-qtd]')
+    const q = limitaQtd(qtd.value)
+    const item = sacola.find((i) => i.p === p.id && i.m === m.id && i.t === t && i.e === e && i.c === c)
+    if (item) item.q = limitaQtd(item.q + q)
+    else sacola.push({ p: p.id, m: m.id, t, q, e, c })
+    salvarSacola()
+    qtd.value = 1
+    msg(`Adicionado: ${q} × ${escapeHtml(descreveItem(p, m, { t, e, c }))}. <button type="button" class="link" data-abrir-sacola>Ver sacola →</button>`, 'ok')
+  }
+
+  card.addEventListener('change', (e) => {
+    if (e.target.name === `${p.id}-modelo`) atualizar()
+    if (e.target.name === `${p.id}-estampa`) trocaFoto()
+    if (e.target.name === `${p.id}-cor`) {
+      el('[data-cor-nome]').textContent = e.target.value
+      msg()
+    }
+    if (e.target.matches('[data-qtd]')) e.target.value = limitaQtd(e.target.value)
+    if (e.target.name === `${p.id}-tam`) msg()
+  })
+  card.addEventListener('click', (e) => {
+    const passo = e.target.closest('[data-passo]')
+    if (passo) {
+      const qtd = el('[data-qtd]')
+      qtd.value = limitaQtd(Number(qtd.value) + Number(passo.dataset.passo))
+    }
+    if (e.target.closest('[data-adicionar]')) adicionar()
+  })
+  atualizar()
+  if (p.estampas) trocaFoto()
+}
+
+function renderSacola() {
+  const box = $('#sacolaItens')
+  const vazia = sacola.length === 0
+  $('#sacolaCheckout').hidden = vazia
+  $('#pedidoEnviar').hidden = vazia
+  if (vazia) {
+    box.innerHTML = '<p class="sacola-vazia">Sua sacola está vazia.</p>'
+    return
+  }
+  let total = 0
+  const itens = sacola
+    .map((i, idx) => {
+      const { p, m } = acharItem(i.p, i.m)
+      const sub = m.preco * i.q
+      total += sub
+      return `<li>
+        <img src="${fotoDe(p, i.e).src}" alt="" width="${fotoDe(p, i.e).w}" height="${fotoDe(p, i.e).h}" loading="lazy" />
+        <div class="sacola-item-info"><b>${escapeHtml(p.nome)}</b><span>${escapeHtml(descreveItem(p, m, i))} · ${BRL.format(m.preco)}</span></div>
+        <div class="stepper stepper-sm">
+          <button type="button" data-item="${idx}" data-item-passo="-1" aria-label="Diminuir quantidade">−</button>
+          <output aria-label="Quantidade">${i.q}</output>
+          <button type="button" data-item="${idx}" data-item-passo="1" aria-label="Aumentar quantidade">+</button>
+        </div>
+        <b class="sacola-item-sub">${BRL.format(sub)}</b>
+        <button type="button" class="sacola-remover" data-item="${idx}" data-item-remover aria-label="Remover ${escapeHtml(p.nome)}, ${escapeHtml(descreveItem(p, m, i))}">×</button>
+      </li>`
+    })
+    .join('')
+  box.innerHTML = `<ul class="sacola-lista">${itens}</ul>
+    <p class="sacola-total"><span>Total dos produtos</span><b>${BRL.format(total)}</b></p>
+    <p class="sacola-frete">+ frete a combinar por e-mail · pagamento via PIX após a confirmação do pedido.</p>`
+}
+
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('[data-abrir-sacola]')) return
+  setPedidoStatus('')
+  renderSacola()
+  if (!sacolaDlg.open) sacolaDlg.showModal()
+})
+sacolaDlg.addEventListener('click', (e) => {
+  if (e.target.closest('[data-fechar]') || e.target === sacolaDlg) return sacolaDlg.close()
+  const b = e.target.closest('[data-item]')
+  if (!b) return
+  const item = sacola[Number(b.dataset.item)]
+  if (!item) return
+  if (b.hasAttribute('data-item-remover')) sacola.splice(Number(b.dataset.item), 1)
+  else {
+    item.q += Number(b.dataset.itemPasso)
+    if (item.q < 1) sacola.splice(Number(b.dataset.item), 1)
+    else item.q = limitaQtd(item.q)
+  }
+  salvarSacola()
+  renderSacola()
+})
+
+pedidoForm.addEventListener('submit', async (e) => {
+  e.preventDefault()
+  const f = pedidoForm
+  if (!sacola.length) return
+  if (!f.checkValidity()) {
+    f.reportValidity()
+    return
+  }
+  const d = Object.fromEntries(new FormData(f))
+  if (d._honey) return // robô
+  const hoje = new Date()
+  const num = `LG-${hoje.getFullYear()}${String(hoje.getMonth() + 1).padStart(2, '0')}${String(hoje.getDate()).padStart(2, '0')}-${Math.floor(1000 + Math.random() * 9000)}`
+  let total = 0
+  const linhas = sacola.map((i) => {
+    const { p, m } = acharItem(i.p, i.m)
+    total += m.preco * i.q
+    return `${p.nome} — ${descreveItem(p, m, i).replaceAll(' · ', ' — ')} — ${i.q} × ${BRL.format(m.preco)} = ${BRL.format(m.preco * i.q)}`
+  })
+  const primeiroNome = d.nome.trim().split(' ')[0]
+  const payload = {
+    _subject: `Pedido ${num} — ${d.nome} — ${BRL.format(total)}`,
+    _template: 'table',
+    _captcha: 'false',
+    _replyto: d.email,
+    // Cópia ao comprador (FormSubmit envia para o campo "email")
+    _autoresponse: [
+      `Olá, ${primeiroNome}! Recebi seu pedido ${num} na Loja Let's Go.`,
+      '',
+      ...linhas.map((l) => `• ${l}`),
+      '',
+      `Total dos produtos: ${BRL.format(total)}`,
+      'Frete: a combinar por e-mail',
+      '',
+      'Vou revisar o pedido, confirmar o prazo de produção e o frete e te enviar por e-mail os dados para pagamento via PIX. Qualquer dúvida, é só responder este e-mail.',
+      '',
+      "Let's Go! 🤙",
+    ].join('\n'),
+    Pedido: num,
+  }
+  linhas.forEach((l, i) => (payload[`Item ${i + 1}`] = l))
+  Object.assign(payload, {
+    'Total dos produtos': BRL.format(total),
+    Frete: 'A combinar por e-mail',
+    Pagamento: 'PIX — enviar os dados após revisar o pedido',
+    'Nome completo': d.nome,
+    email: d.email,
+    Telefone: d.telefone,
+    CEP: d.cep,
+    Endereço: d.endereco,
+    Bairro: d.bairro,
+    'Cidade / Estado': d.cidade,
+  })
+  const obs = (d.observacao || '').trim()
+  if (obs) payload['Observação'] = obs
+  payload['Consentimento LGPD'] = 'Sim — autorizou o uso dos dados para processar o pedido'
+
+  const btn = $('#pedidoEnviar')
+  btn.disabled = true
+  try {
+    await enviarFormSubmit(payload, setPedidoStatus)
+    sacola = []
+    salvarSacola()
+    f.reset()
+    renderSacola()
+    setPedidoStatus(
+      `<strong>Pedido ${num} enviado, ${escapeHtml(primeiroNome)}!</strong> Mandei uma cópia para ${escapeHtml(d.email)}. Vou revisar e te envio por e-mail o frete e os dados do PIX. 🤙`,
+      'ok',
+    )
+  } catch {
+    setPedidoStatus(`Não consegui enviar agora. <a href="${mailtoDe(payload)}">Enviar o pedido pelo seu e-mail →</a>`, 'erro')
+  } finally {
     btn.disabled = false
   }
 })
+
+if (lojaGrid) {
+  lojaGrid.innerHTML = PRODUTOS.map(cardProduto).join('')
+  $$('.produto', lojaGrid).forEach(initProduto)
+}
+atualizarContador()
 
 $('#ano').textContent = new Date().getFullYear()
