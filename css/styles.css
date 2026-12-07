@@ -138,6 +138,14 @@ em { font-family: var(--f-serif); font-style: italic; font-weight: 400; letter-s
   .nav-cta { background: var(--sun); color: var(--ink); }
   .nav-cta:hover { background: var(--terra); color: var(--paper); }
 }
+/* Loja em destaque: mesma cor do botão "Adicionar à sacola" (btn-terra) */
+.nav a.nav-loja { color: var(--terra); font-weight: 800; opacity: 1; }
+.nav a.nav-loja:hover { color: var(--terra-2); }
+@media (min-width: 961px) {
+  .nav a.nav-loja { background: var(--terra); color: var(--paper); padding: .5rem 1rem; border-radius: 999px; }
+  .nav a.nav-loja:hover { background: var(--terra-2); color: var(--paper); }
+  .nav a.nav-loja::after { display: none; }
+}
 
 @media (max-width: 960px) {
   .nav-toggle {
