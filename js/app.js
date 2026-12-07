@@ -626,7 +626,7 @@ const vendavel = (p, m, t, e, c) =>
   (!p.estampas || p.estampas.some((x) => x.id === e)) &&
   (!m.cores || m.cores.some((x) => x.nome === c))
 const estampaDe = (p, e) => p.estampas?.find((x) => x.id === e)
-const fotoDe = (p, e) => estampaDe(p, e)?.imagem || p.imagem
+const fotoDe = (p, e, m, c) => m?.cores?.find((x) => x.nome === c)?.imagem || estampaDe(p, e)?.imagem || p.imagem
 // "Masculina · Estampa 2 · Preto · Tam. M"
 const descreveItem = (p, m, i) =>
   [p.modelos.length > 1 && m.nome, estampaDe(p, i.e) && `Estampa ${estampaDe(p, i.e).nome}`, i.c, `Tam. ${i.t}`].filter(Boolean).join(' · ')
@@ -679,7 +679,7 @@ function cardProduto(p) {
       <p class="produto-tags">${tags}</p>
       <h3>${escapeHtml(p.nome)}</h3>
       <p class="produto-preco" data-preco></p>
-      <p class="produto-desc">${escapeHtml(p.descricao)}</p>
+      <p class="produto-desc">${escapeHtml(p.descricao).replace(/&lt;(\/?)strong&gt;/g, '<$1strong>')}</p>
       ${p.link ? `<p><a class="produto-link" href="${p.link.href}">${escapeHtml(p.link.texto)}</a></p>` : ''}
       ${p.aviso ? `<p class="produto-aviso">${escapeHtml(p.aviso)}</p>` : ''}
       ${estampas}
@@ -710,7 +710,7 @@ function initProduto(card) {
   const estampa = () => el(`input[name="${p.id}-estampa"]:checked`)?.value
   const cor = () => el(`input[name="${p.id}-cor"]:checked`)?.value
   function trocaFoto() {
-    const f = fotoDe(p, estampa())
+    const f = fotoDe(p, estampa(), modelo(), cor())
     const img = el('[data-foto]')
     Object.assign(img, { src: f.src, alt: f.alt, width: f.w, height: f.h })
     el('.produto-foto').href = f.src
@@ -789,10 +789,14 @@ function initProduto(card) {
 
   card.addEventListener('change', (e) => {
     if (e.target.name === `${p.id}-modelo` || e.target.name === `${p.id}-estampa`) msg()
-    if (e.target.name === `${p.id}-modelo`) atualizar()
+    if (e.target.name === `${p.id}-modelo`) {
+      atualizar()
+      trocaFoto()
+    }
     if (e.target.name === `${p.id}-estampa`) trocaFoto()
     if (e.target.name === `${p.id}-cor`) {
       el('[data-cor-nome]').textContent = e.target.value
+      trocaFoto()
       msg()
     }
     if (e.target.matches('[data-qtd]')) e.target.value = limitaQtd(e.target.value)
